@@ -98,7 +98,16 @@ Not before the user and the co-author have gone through everything.
    - DESCRIPTION and code ready for CRAN (#91: maintainer Florian Schwarz,
      title, description, Remotes, dsBase in Suggests);
    - `r-cmd-check.yml` with `as-cran: true` on ubuntu, macOS and windows
-     green (datashield-workflows #67);
+     green (datashield-workflows #67); set up 2026-11-27 (`R-CMD-Check.yml`
+     on pull requests into `dev`, weekly and by hand, and the release check
+     in `release-trigger.yml`, both with R release and devel, macOS with
+     R-devel left out: no binaries there; R-devel not on pull requests into
+     `dev`, where it took about 22 minutes on ubuntu). The PDF manual is
+     built only on Linux and macOS with the released R (on Windows and
+     R-devel R CMD check's manual build failed with TinyTeX; decided
+     2026-11-30 to leave it): before a submission, check Windows with
+     win-builder (`devtools::check_win_devel()`), which builds the manual
+     as CRAN does;
    - a `cran-comments.md` (check results, "This is a new submission");
    - the CRAN workflows of datashield-workflows #68 in the release chain,
      harmless until the first submission, so they have run many times by
