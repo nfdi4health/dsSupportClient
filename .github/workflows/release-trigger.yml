@@ -4,6 +4,16 @@ name: Release
 on:
   pull_request:
     branches: [main]
+    # `labeled`: setting cran-hotfix on a pull request the CRAN waiting
+    # time has failed runs this workflow again (other labels are ignored,
+    # see the jobs' `if`).
+    types: [opened, synchronize, reopened, labeled]
+
+# A newer run (new commits, or the cran-hotfix label) replaces one still
+# running for the same pull request.
+concurrency:
+  group: release-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
 
 permissions:
   contents: write
@@ -12,25 +22,47 @@ permissions:
 
 
 jobs:
+  # The release is checked the way CRAN does: as-cran, on the three
+  # systems CRAN checks on, with the released R and R-devel (as on pull
+  # requests into dev). Notes are shown, not failed.
   check:
-    if: github.head_ref == 'dev'
+    if: github.head_ref == 'dev' && (github.event.action != 'labeled' || github.event.label.name == 'cran-hotfix')
     uses: nfdi4health/datashield-workflows/.github/workflows/r-cmd-check.yml@main
     with:
-      r-version-list: '["release"]'
+      os-list: '["ubuntu-latest", "macos-latest", "windows-latest"]'
+      r-version-list: '["release", "devel"]'
+      as-cran: true
+      # several systems and a first run without cache take longer than 45
+      timeout-minutes: 90
+      # no package binaries for R-devel on macOS: dependencies would be
+      # built from source, which fails on the runner (not on CRAN)
+      matrix-exclude: '[{"os": "macos-latest", "r-version": "devel"}]'
     secrets:
       CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
 
   # Writes `Closes #n` for each issue labelled next-release into this pull
   # request's description, so the merge closes them.
+  # No release before the waiting time since the last CRAN submission is
+  # over (passes while the package isn't on CRAN). For an urgent fix, add
+  # the label cran-hotfix to the failed pull request: this workflow runs
+  # again and the check passes.
+  cran-waiting-time:
+    if: github.head_ref == 'dev' && (github.event.action != 'labeled' || github.event.label.name == 'cran-hotfix')
+    permissions:
+      contents: read
+    uses: nfdi4health/datashield-workflows/.github/workflows/cran-wait-check.yml@main
+    with:
+      min-days: 60
+
   link-issues:
-    if: github.head_ref == 'dev'
+    if: github.head_ref == 'dev' && (github.event.action != 'labeled' || github.event.label.name == 'cran-hotfix')
     uses: nfdi4health/datashield-workflows/.github/workflows/release-issues.yml@main
     with:
       step: link
 
   on-success:
-    needs: [check, link-issues]
-    if: needs.check.result == 'success' && needs.link-issues.result == 'success'
+    needs: [check, cran-waiting-time, link-issues]
+    if: needs.check.result == 'success' && needs.cran-waiting-time.result == 'success' && needs.link-issues.result == 'success'
     uses: nfdi4health/datashield-workflows/.github/workflows/merge-pull-request.yml@main
     with:
       pr_number: ${{ github.event.pull_request.number }}
