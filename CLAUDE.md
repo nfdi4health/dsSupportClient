@@ -109,7 +109,9 @@ Not before the user and the co-author have gone through everything.
      win-builder (`devtools::check_win_devel()`), which builds the manual
      as CRAN does;
    - a `cran-comments.md` (check results, "This is a new submission");
-   - the CRAN workflows of datashield-workflows #68 in the release chain,
+   - the CRAN workflows of datashield-workflows #68 in the release chain
+     (`cran-wait-check.yml` added 2026-12-01, with the `labeled` rerun for
+     `cran-hotfix`; `cran-submit.yml` still to add),
      harmless until the first submission, so they have run many times by
      then: `cran-wait-check.yml` on PRs into `main` (passes while the
      package isn't on CRAN; later 60 days, `cran-hotfix` label to
