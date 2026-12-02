@@ -60,7 +60,8 @@ ds.histAllVars<- function(datasources = NULL, method = "deterministic", path = "
     for(i in col[[1]]) {
       var <- paste0("D$",i)
       a <- dsBaseClient::ds.class(var,study)
-      if ((a== "numeric" || a== "integer") && dsBaseClient::ds.numNA(var,study)< dsBaseClient::ds.length(var, datasources = study)[[1]]){
+      if ((a == "numeric" || a == "integer") &&
+          dsBaseClient::ds.numNA(var, study) < dsBaseClient::ds.length(var, datasources = study)[[1]]) {
         a <- dsBaseClient::ds.histogram(var, datasources = study, method = method)
         print(a)
         grDevices::png(filename=file.path(studyDir, paste0(studyName,"_",i,".png")))
