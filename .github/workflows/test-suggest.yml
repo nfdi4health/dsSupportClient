@@ -7,7 +7,8 @@ on:
     branches: [dev]
     paths: ['R/**']
   schedule:
-    - cron: '0 6 1 * *'
+    - cron: '0 6 1 1,4,7,10 *'   # full review of dev, quarterly
+    - cron: '0 5 15 * *'         # keepalive only: GitHub disables schedules after 60 days without activity
   workflow_dispatch:
     inputs:
       scope:
@@ -18,6 +19,7 @@ on:
 
 jobs:
   suggest-docs:   # id kept from before (check names stay the same)
+    if: github.event.schedule != '0 5 15 * *'
     permissions:
       id-token: write
       contents: write
@@ -27,7 +29,7 @@ jobs:
       checks: read     # their annotations
     uses: nfdi4health/datashield-workflows/.github/workflows/test-suggest.yml@main
     with:
-      review-scope: ${{ inputs.scope || 'changed' }}
+      review-scope: ${{ inputs.scope || (github.event_name == 'schedule' && 'all') || 'changed' }}
       datashield-type: client
     secrets:
       anthropic-organization-id: ${{ secrets.ANTHROPIC_ORG_ID }}
