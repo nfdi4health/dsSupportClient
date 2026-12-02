@@ -6,8 +6,6 @@ on:
     types: [opened, synchronize, reopened, ready_for_review]
     branches: [dev]
     paths: ['R/**']
-  schedule:
-    - cron: '0 6 1 * *'   # full review of dev, monthly
   workflow_dispatch:
     inputs:
       scope:
@@ -27,7 +25,7 @@ jobs:
       checks: read     # their annotations
     uses: nfdi4health/datashield-workflows/.github/workflows/roxygen-suggest.yml@main
     with:
-      review-scope: ${{ inputs.scope || (github.event_name == 'schedule' && 'all') || 'changed' }}
+      review-scope: ${{ inputs.scope || 'changed' }}
       datashield-type: client
     secrets:
       anthropic-organization-id: ${{ secrets.ANTHROPIC_ORG_ID }}
@@ -35,9 +33,3 @@ jobs:
       anthropic-federation-rule-id: ${{ secrets.ANTHROPIC_FDRL_ROXYGEN }}
       app-client-id: ${{ secrets.APP_CLIENT_ID }}
       app-private-key: ${{ secrets.APP_PRIVATE_KEY }}
-
-  keepalive:
-    if: github.event_name == 'schedule'
-    permissions:
-      actions: write
-    uses: nfdi4health/datashield-workflows/.github/workflows/workflow-keepalive.yml@main
