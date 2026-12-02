@@ -29,6 +29,7 @@ jobs:
     with:
       review-scope: ${{ inputs.scope || (github.event_name == 'schedule' && 'all') || 'changed' }}
       datashield-type: client
+      bug-issue-min-confidence: medium   # test only, not for dev
     secrets:
       anthropic-organization-id: ${{ secrets.ANTHROPIC_ORG_ID }}
       anthropic-service-account-id: ${{ secrets.ANTHROPIC_SVAC_ID }}
