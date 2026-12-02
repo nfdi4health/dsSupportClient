@@ -4,12 +4,10 @@
 #' @param df String naming the server-side data.frame to summarise (must exist on each connected server); defaults to "D".
 #' @param ds_function String naming the DataSHIELD client aggregate function to apply to each variable of df (e.g. "ds.class", "ds.numNA"); must be a single character string that resolves to an existing function via exists()/get(), and its second dot-separated token (e.g. "class") is used to build result column names and the output CSV file name.
 #' @param datasources A list of DSConnection-class objects obtained after login. If not specified, the default set of connections is used, as returned by datashield.connections_find.
-#' @param save Logical; if TRUE the resulting summary table is written to a CSV file in the current working directory. Defaults to FALSE.
-#' @return Returns a data.frame to the caller, with one row per variable in df (row names set to variable names) and one column per connected study (named "<study name>.<function suffix>"), holding the per-variable, per-study output of ds_function; if save = TRUE this same table is also written as a CSV file named "<ds_function>_overview.csv" in the current working directory as a side effect. Because the table only assembles values already returned by the (disclosure-controlled) ds_function calls, ds.wrapper itself performs no additional disclosure filtering.
+#' @return Returns a data.frame to the caller, with one row per variable in df (row names set to variable names) and one column per connected study (named "<study name>.<function suffix>"), holding the per-variable, per-study output of ds_function. Because the table only assembles values already returned by the (disclosure-controlled) ds_function calls, ds.wrapper itself performs no additional disclosure filtering.
 #' @author Sofia Siampani (Max-Delbrueck-Center, Berlin), Florian Schwarz (German Institute of Human Nutrition, Potsdam-Rehbruecke)
 #' @import dplyr
 #' @import purrr
-#' @importFrom utils write.csv
 #' @examples
 #' \dontrun{
 #' require('DSI')
@@ -41,7 +39,7 @@
 #' @export
 
 
-ds.wrapper <- function(df = "D", ds_function = NULL, datasources = NULL,  save = FALSE){
+ds.wrapper <- function(df = "D", ds_function = NULL, datasources = NULL){
 
 
   if(is.null(datasources)){
@@ -106,10 +104,6 @@ ds.wrapper <- function(df = "D", ds_function = NULL, datasources = NULL,  save =
   summary$rn <- NULL
 
 
-  if (save == TRUE){
-    utils::write.csv(summary, file = paste0(ds_fun_name,"_overview.csv"), row.names = TRUE)
-    print(paste0("The overview file ", paste0("'",ds_fun_name,"_overview.csv'")," has been saved at ",getwd(), "."))
-  }
 
   return(summary)
 }
