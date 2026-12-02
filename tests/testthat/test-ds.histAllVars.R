@@ -61,3 +61,31 @@ test_that("ds.histAllVars resolves path relative to the project root, not the cu
   expect_false(dir.exists(file.path(tempdir(), out)))
   expect_equal(normalizePath(getwd()), normalizePath(tempdir()))
 })
+
+test_that("ds.histAllVars uses the df argument to build the variable names passed to ds.histogram", {
+  out <- paste0("histtest_", basename(tempfile()))
+  on.exit(unlink(here::here(out), recursive = TRUE), add = TRUE)
+  DSI::datashield.assign.table(conns["Server1"], "E", "Data1")
+  vars_used <- character()
+  testthat::local_mocked_bindings(ds.histogram = function(x, ..., method = "none") {
+    vars_used <<- c(vars_used, x)
+    invisible(NULL)
+  }, .package = "dsBaseClient")
+  expect_output(ds.histAllVars(datasources = conns["Server1"], path = out, df = "E"))
+  expect_equal(vars_used, rep(c("E$ID", "E$Age", "E$Weight"), each = 2))
+  expect_true(dir.exists(here::here(out, "Server1")))
+})
+
+test_that("ds.histAllVars errors when df names a data frame that does not exist on the server", {
+  out <- paste0("histtest_", basename(tempfile()))
+  on.exit(unlink(here::here(out), recursive = TRUE), add = TRUE)
+  expect_error(ds.histAllVars(datasources = conns["Server1"], path = out, df = "NotThere"))
+})
+
+test_that("ds.histAllVars returns NULL invisibly", {
+  out <- paste0("histtest_", basename(tempfile()))
+  on.exit(unlink(here::here(out), recursive = TRUE), add = TRUE)
+  testthat::local_mocked_bindings(ds.histogram = function(x, ..., method = "none") invisible(NULL), .package = "dsBaseClient")
+  expect_output(res <- ds.histAllVars(datasources = conns["Server1"], path = out))
+  expect_null(res)
+})
