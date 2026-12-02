@@ -108,7 +108,7 @@ ds.wrapper <- function(df = "D", ds_function = NULL, datasources = NULL,  save =
 
   if (save == TRUE){
     utils::write.csv(summary, file = paste0(ds_fun_name,"_overview.csv"), row.names = TRUE)
-    print(paste0("The overview file ", paste0("'",ds_fun_name,"_overview.csv'")," has been saved at ",getwd(), "."))
+    message("The overview file '", ds_fun_name, "_overview.csv' has been saved at ", getwd(), ".")
   }
 
   return(summary)

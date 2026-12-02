@@ -100,3 +100,10 @@ test_that("ds.wrapper with ds.length returns the number of elements per variable
   expect_equal(unname(unlist(res$Server1.length)), rep(29, 4))
   expect_equal(unname(unlist(res$Server2.length)), rep(29, 4))
 })
+
+test_that("ds.wrapper on the first server gives one column of classes for the four variables", {
+  res <- ds.wrapper(df = "D", ds_function = "ds.class", datasources = conns[1])
+  expect_equal(dim(res), c(4L, 1L))
+  expect_equal(colnames(res), "Server1.class")
+  expect_equal(res$Server1.class, c("integer", "factor", "integer", "numeric"))
+})
