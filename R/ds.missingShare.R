@@ -1,15 +1,35 @@
 #' @title Share of missing values per variable and study
 #' @description Computes, for every variable of a server-side data frame, the share of missing values in each study.
-#' @details For each study, the variable names come from dsBaseClient::ds.colnames, the number of missing values per variable from dsBaseClient::ds.numNA and the number of rows of the data frame from dsBaseClient::ds.dim. Only these aggregate results leave the servers; the shares are computed on the client.
+#' @details For each study, variable names are obtained from dsBaseClient::ds.colnames, the number of rows from dsBaseClient::ds.dim, and the count of missing values for every variable individually from dsBaseClient::ds.numNA (called once per variable, so runtime scales with the number of columns). Only these aggregate, non-disclosive results leave the servers; the shares themselves are computed locally on the client via simple division and rounding.
 #' @param df A string naming the server-side data frame; defaults to "D".
 #' @param datasources A list of DSConnection-class objects as created by DSI::datashield.login(); if NULL (the default), the existing connections are found with DSI::datashield.connections_find().
 #' @param digits Number of decimal places the shares are rounded to; defaults to 3.
 #' @return A data.frame with one row per variable (row names = variable names) and one column per study, holding the share of missing values between 0 and 1.
 #' @examples
 #' \dontrun{
+#' require('DSI')
+#' require('DSOpal')
+#' require('dsSupportClient')
+#' 
+#' builder <- DSI::newDSLoginBuilder()
+#' builder$append(server = "study1",
+#'                url = "https://opal-demo.obiba.org/",
+#'                user = "dsuser", password = "P@ssw0rd",
+#'                table = "CNSIM.CNSIM1", driver = "OpalDriver")
+#' builder$append(server = "study2",
+#'                url = "https://opal-demo.obiba.org/",
+#'                user = "dsuser", password = "P@ssw0rd",
+#'                table = "CNSIM.CNSIM2", driver = "OpalDriver")
+#' builder$append(server = "study3",
+#'                url = "https://opal-demo.obiba.org/",
+#'                user = "dsuser", password = "P@ssw0rd",
+#'                table = "CNSIM.CNSIM3", driver = "OpalDriver")
+#' logindata <- builder$build()
 #' connections <- DSI::datashield.login(logins = logindata, assign = TRUE, symbol = "D")
+#' 
 #' ds.missingShare(df = "D", datasources = connections)
-#' DSI::datashield.logout(connections)
+#' 
+#' datashield.logout(connections)
 #' }
 #' @export
 ds.missingShare <- function(df = "D", datasources = NULL, digits = 3) {
