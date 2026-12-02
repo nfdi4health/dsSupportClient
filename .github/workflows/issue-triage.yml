@@ -11,7 +11,7 @@ jobs:
     permissions:
       issues: write
       id-token: write
-    uses: nfdi4health/datashield-workflows/.github/workflows/issue-triage.yml@main
+    uses: nfdi4health/datashield-workflows/.github/workflows/issue-triage.yml@v1
     with:
       wait-minutes: 2
       datashield: true

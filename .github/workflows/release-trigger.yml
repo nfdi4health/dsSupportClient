@@ -28,7 +28,7 @@ jobs:
   # requests into dev). Notes are shown, not failed.
   check:
     if: github.head_ref == 'dev' && (github.event.action != 'labeled' || github.event.label.name == 'cran-hotfix')
-    uses: nfdi4health/datashield-workflows/.github/workflows/r-cmd-check.yml@main
+    uses: nfdi4health/datashield-workflows/.github/workflows/r-cmd-check.yml@v1
     with:
       os-list: '["ubuntu-latest", "macos-latest", "windows-latest"]'
       r-version-list: '["release", "devel"]'
@@ -39,7 +39,7 @@ jobs:
       # built from source, which fails on the runner (not on CRAN)
       matrix-exclude: '[{"os": "macos-latest", "r-version": "devel"}]'
     secrets:
-      CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
+      codecov-token: ${{ secrets.CODECOV_TOKEN }}
 
   # Writes `Closes #n` for each issue labelled next-release into this pull
   # request's description, so the merge closes them.
@@ -51,43 +51,45 @@ jobs:
     if: github.head_ref == 'dev' && (github.event.action != 'labeled' || github.event.label.name == 'cran-hotfix')
     permissions:
       contents: read
-    uses: nfdi4health/datashield-workflows/.github/workflows/cran-wait-check.yml@main
+    uses: nfdi4health/datashield-workflows/.github/workflows/cran-wait-check.yml@v1
     with:
       min-days: 60
 
   link-issues:
     if: github.head_ref == 'dev' && (github.event.action != 'labeled' || github.event.label.name == 'cran-hotfix')
-    uses: nfdi4health/datashield-workflows/.github/workflows/release-issues.yml@main
+    uses: nfdi4health/datashield-workflows/.github/workflows/release-issues.yml@v1
     with:
       step: link
 
   on-success:
     needs: [check, cran-waiting-time, link-issues]
     if: needs.check.result == 'success' && needs.cran-waiting-time.result == 'success' && needs.link-issues.result == 'success'
-    uses: nfdi4health/datashield-workflows/.github/workflows/merge-pull-request.yml@main
+    uses: nfdi4health/datashield-workflows/.github/workflows/merge-pull-request.yml@v1
     with:
-      pr_number: ${{ github.event.pull_request.number }}
+      pr-number: ${{ github.event.pull_request.number }}
+      # only the commit the checks ran on (not commits pushed since)
+      head-sha: ${{ github.event.pull_request.head.sha }}
 
   on-failure:
     needs: check
     if: needs.check.result == 'failure'
-    uses: nfdi4health/datashield-workflows/.github/workflows/create-issue.yml@main
+    uses: nfdi4health/datashield-workflows/.github/workflows/create-issue.yml@v1
     with:
-      pr_author: ${{ github.event.pull_request.user.login }}
-      run_url: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+      pr-author: ${{ github.event.pull_request.user.login }}
+      run-url: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
 
   trigger-release:
     needs: on-success
     if: needs.on-success.result == 'success'
     permissions:
       contents: write
-    uses: nfdi4health/datashield-workflows/.github/workflows/trigger-release-publish.yml@main
+    uses: nfdi4health/datashield-workflows/.github/workflows/trigger-release-publish.yml@v1
 
   # After the merge: the closed issues get `released` instead of
   # `next-release`.
   label-released:
     needs: on-success
     if: needs.on-success.result == 'success'
-    uses: nfdi4health/datashield-workflows/.github/workflows/release-issues.yml@main
+    uses: nfdi4health/datashield-workflows/.github/workflows/release-issues.yml@v1
     with:
       step: swap

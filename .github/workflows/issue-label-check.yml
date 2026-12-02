@@ -8,7 +8,7 @@ jobs:
   check-label:
     permissions:
       issues: write
-    uses: nfdi4health/datashield-workflows/.github/workflows/issue-label-check.yml@main
+    uses: nfdi4health/datashield-workflows/.github/workflows/issue-label-check.yml@v1
     with:
       allowed-logins: FlorianSchw
       # An approval that stays starts the implementer.
