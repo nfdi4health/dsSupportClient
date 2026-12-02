@@ -12,7 +12,8 @@ on:
 # A newer run (new commits, or the cran-hotfix label) replaces one still
 # running for the same pull request.
 concurrency:
-  group: release-${{ github.event.pull_request.number }}
+  # A label other than cran-hotfix gets its own group: it never cancels a run.
+  group: release-${{ github.event.pull_request.number }}${{ github.event.action == 'labeled' && github.event.label.name != 'cran-hotfix' && format('-{0}', github.run_id) || '' }}
   cancel-in-progress: true
 
 permissions:
