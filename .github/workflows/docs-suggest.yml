@@ -6,8 +6,6 @@ on:
     types: [opened, synchronize, reopened, ready_for_review]
     branches: [dev]
     paths: ['R/**']
-  schedule:
-    - cron: '0 6 1 * *'
   workflow_dispatch:
     inputs:
       scope:
@@ -35,9 +33,3 @@ jobs:
       anthropic-federation-rule-id: ${{ secrets.ANTHROPIC_FDRL_ROXYGEN }}
       app-client-id: ${{ secrets.APP_CLIENT_ID }}
       app-private-key: ${{ secrets.APP_PRIVATE_KEY }}
-
-  keepalive:
-    if: github.event_name == 'schedule'
-    permissions:
-      actions: write
-    uses: nfdi4health/datashield-workflows/.github/workflows/workflow-keepalive.yml@v1

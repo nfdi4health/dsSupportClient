@@ -67,6 +67,8 @@ jobs:
     uses: nfdi4health/datashield-workflows/.github/workflows/merge-pull-request.yml@v1
     with:
       pr-number: ${{ github.event.pull_request.number }}
+      # only the commit the checks ran on (not commits pushed since)
+      head-sha: ${{ github.event.pull_request.head.sha }}
 
   on-failure:
     needs: check

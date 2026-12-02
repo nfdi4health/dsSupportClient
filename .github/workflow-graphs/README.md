@@ -12,8 +12,8 @@ blocks is yours: add explanations anywhere, it is never overwritten.
 | Name | File | Runs on | Calls | Produces |
 |---|---|---|---|---|
 | Update DESCRIPTION Authors | `check-author-included.yml` | PR opened, synchronize, reopened, ready_for_review into dev | nfdi4health/datashield-workflows › authors-suggest.yml@main | • Suggestion PR<br>• Comment on the PR — *only if: pull request* |
-| Roxygen Doc Suggestions | `docs-suggest.yml` | • PR opened, synchronize, reopened, ready_for_review into dev (only if: R/\*\* changed)<br>• Monthly (day 1)<br>• Manual run | • nfdi4health/datashield-workflows › roxygen-suggest.yml@main<br>• nfdi4health/datashield-workflows › workflow-keepalive.yml@main | • Suggestion PR<br>• Comment on the PR — *only if: pull request*<br>• Scheduled workflows kept enabled — *only if: scheduled run* |
-| Test setup suggestions | `test-suggest.yml` | • PR opened, synchronize, reopened, ready_for_review into dev (only if: R/\*\* changed)<br>• Monthly (day 1)<br>• Manual run | • nfdi4health/datashield-workflows › test-suggest.yml@main<br>• nfdi4health/datashield-workflows › workflow-keepalive.yml@main | • Suggestion PR<br>• Comment on the PR — *only if: pull request*<br>• Issue for a likely bug in the code<br>• Scheduled workflows kept enabled — *only if: scheduled run* |
+| Roxygen Doc Suggestions | `docs-suggest.yml` | • PR opened, synchronize, reopened, ready_for_review into dev (only if: R/\*\* changed)<br>• Manual run | nfdi4health/datashield-workflows › roxygen-suggest.yml@main | • Suggestion PR<br>• Comment on the PR — *only if: pull request* |
+| Test setup suggestions | `test-suggest.yml` | • PR opened, synchronize, reopened, ready_for_review into dev (only if: R/\*\* changed)<br>• Manual run | nfdi4health/datashield-workflows › test-suggest.yml@main | • Suggestion PR<br>• Comment on the PR — *only if: pull request*<br>• Issue for a likely bug in the code |
 | Cleanup Suggestion Branch | `cleanup-suggestion-branch.yml` | PR closed | nfdi4health/datashield-workflows › cleanup-suggestion-branch.yml@main | Bot branch deleted — *only if: github.event.pull_request.head.repo.full_name == github.repository && (startsWith(github.event.pull_request.head.ref, 'bot-suggest/') \|\| startsWith(github.event.pull_request.head.ref, 'agent-suggest/'))* |
 | Release Issues | `release-issues.yml` | PR closed | nfdi4health/datashield-workflows › release-issues.yml@main | — |
 | Commit compatibility check | `commitlint.yml` | PR into dev | nfdi4health/datashield-workflows › commitlint.yml@main | Check: commit messages follow Conventional Commits |
@@ -184,22 +184,11 @@ flowchart LR
 %%{init: {"flowchart": {"rankSpacing": 140, "nodeSpacing": 45}}}%%
 flowchart LR
   ev(["On a schedule"])
-  wf_docs_suggest_yml["<b>Roxygen Doc Suggestions</b><br/>monthly (day 1)"]
-  ev --> wf_docs_suggest_yml
-  wf_test_suggest_yml["<b>Test setup suggestions</b><br/>monthly (day 1)"]
-  ev --> wf_test_suggest_yml
   wf_R_CMD_Check_yml["<b>R CMD Check</b><br/>weekly (Mon)"]
   ev --> wf_R_CMD_Check_yml
-  out_1(["Suggestion PR"]):::outcome
+  out_1(["Check: R CMD check passes"]):::outcome
   out_2(["Scheduled workflows kept<br/>enabled"]):::outcome
-  out_3(["Issue for a likely bug in<br/>the code"]):::outcome
-  out_4(["Check: R CMD check passes"]):::outcome
-  wf_docs_suggest_yml --> out_1
-  wf_docs_suggest_yml --> out_2
-  wf_test_suggest_yml --> out_1
-  wf_test_suggest_yml --> out_3
-  wf_test_suggest_yml --> out_2
-  wf_R_CMD_Check_yml --> out_4
+  wf_R_CMD_Check_yml --> out_1
   wf_R_CMD_Check_yml --> out_2
   classDef outcome stroke-dasharray: 4 3
 ```
