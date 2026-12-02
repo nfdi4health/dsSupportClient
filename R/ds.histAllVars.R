@@ -4,6 +4,7 @@
 #' @param datasources A list of DSConnection-class objects as created by DSI::datashield.login(); if NULL (the default), the function looks for existing connections via DSI::datashield.connections_find().
 #' @param method A string naming the histogram-building method passed to dsBaseClient::ds.histogram in both calls, the disclosure-controlled summary and the plot rendered to PNG (e.g. "deterministic" or "probabilistic"); defaults to "deterministic".
 #' @param path A string giving the output directory, relative to the project root as found by \code{here::here()}; defaults to "histograms". It is created if it does not exist.
+#' @param df A string giving the name of the server-side data frame (e.g. as assigned via DSI::datashield.assign()) whose columns will be checked and histogrammed; defaults to "D".
 #' @return Called for its side effects (returns NULL invisibly): it creates the directory path with one subdirectory per study, containing PNG histograms of suitable numeric/integer variables, and prints the disclosure-controlled summary object returned by ds.histogram for each such variable as a side effect of the loop.
 #' @import DSI
 #' @import dsBaseClient
