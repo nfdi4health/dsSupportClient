@@ -25,7 +25,7 @@ jobs:
       issues: write
       actions: read    # earlier runs: what the last review covered
       checks: read     # their annotations
-    uses: nfdi4health/datashield-workflows/.github/workflows/test-suggest.yml@main
+    uses: nfdi4health/datashield-workflows/.github/workflows/test-suggest.yml@v1
     with:
       review-scope: ${{ inputs.scope || 'changed' }}
       datashield-type: client
@@ -40,4 +40,4 @@ jobs:
     if: github.event_name == 'schedule'
     permissions:
       actions: write
-    uses: nfdi4health/datashield-workflows/.github/workflows/workflow-keepalive.yml@main
+    uses: nfdi4health/datashield-workflows/.github/workflows/workflow-keepalive.yml@v1
