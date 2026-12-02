@@ -19,7 +19,15 @@ jobs:
       allowed-logins: FlorianSchw
       # The App the test and roxygen bots open their issues with: those get triaged too.
       triage-bots: generalactionsrunner[bot]
+      # Triage on the subscription, in the private runner. `request`: only
+      # a bot-triage request goes there, the rest stays on the API; `all`:
+      # every issue.
+      runner-repository: FlorianSchw/datashield-agent-runner
+      runner-mode: request
     secrets:
       anthropic-organization-id: ${{ secrets.ANTHROPIC_ORG_ID }}
       anthropic-service-account-id: ${{ secrets.ANTHROPIC_SVAC_ID }}
       anthropic-federation-rule-id: ${{ secrets.ANTHROPIC_FDRL_TRIAGE }}
+      # The App the bots use: it starts the runner and posts the triage there.
+      app-client-id: ${{ secrets.APP_CLIENT_ID }}
+      app-private-key: ${{ secrets.APP_PRIVATE_KEY }}
