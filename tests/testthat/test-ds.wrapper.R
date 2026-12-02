@@ -107,3 +107,51 @@ test_that("ds.wrapper on the first server gives one column of classes for the fo
   expect_equal(colnames(res), "Server1.class")
   expect_equal(res$Server1.class, c("integer", "factor", "integer", "numeric"))
 })
+
+test_that("ds.wrapper with save = TRUE signals a message naming the saved file and the working directory", {
+  old_wd <- setwd(tempdir())
+  on.exit(setwd(old_wd), add = TRUE)
+  if (file.exists("ds.class_overview.csv")) file.remove("ds.class_overview.csv")
+  expect_message(ds.wrapper(df = "D", ds_function = "ds.class", datasources = conns[1], save = TRUE),
+                 paste0("The overview file 'ds.class_overview.csv' has been saved at ", getwd(), "."),
+                 fixed = TRUE)
+  expect_true(file.exists("ds.class_overview.csv"))
+  file.remove("ds.class_overview.csv")
+})
+
+test_that("ds.wrapper with save = FALSE writes no csv file and signals no message", {
+  old_wd <- setwd(tempdir())
+  on.exit(setwd(old_wd), add = TRUE)
+  if (file.exists("ds.class_overview.csv")) file.remove("ds.class_overview.csv")
+  expect_no_message(res <- ds.wrapper(df = "D", ds_function = "ds.class", datasources = conns[1], save = FALSE))
+  expect_false(file.exists("ds.class_overview.csv"))
+  expect_equal(res$Server1.class, c("integer", "factor", "integer", "numeric"))
+})
+
+test_that("ds.wrapper errors when datasources is not a list at all", {
+  expect_error(ds.wrapper(df = "D", ds_function = "ds.class", datasources = conns[[1]]),
+               "The 'datasources' were expected to be a list of DSConnection-class objects", fixed = TRUE)
+})
+
+test_that("ds.wrapper errors when ds_function is given as a function object rather than a string", {
+  expect_error(ds.wrapper(df = "D", ds_function = dsBaseClient::ds.class, datasources = conns[1]),
+               "ds_function must be a single string, e.g. 'ds.class'", fixed = TRUE)
+})
+
+test_that("ds.wrapper works on an assigned subset data.frame with fewer columns", {
+  dsBaseClient::ds.dataFrameSubset(df.name = "D", V1.name = "D$Age", V2.name = "0", Boolean.operator = ">", keep.cols = c(1, 3), newobj = "Dsub", datasources = conns[1:2])
+  res <- ds.wrapper(df = "Dsub", ds_function = "ds.class", datasources = conns[1:2])
+  expect_equal(dim(res), c(2L, 2L))
+  expect_equal(rownames(res), c("ID", "Age"))
+  expect_equal(colnames(res), c("Server1.class", "Server2.class"))
+  expect_equal(res$Server1.class, c("integer", "integer"))
+  expect_equal(res$Server2.class, c("integer", "integer"))
+})
+
+test_that("ds.wrapper column names are built from the connection name and the part of ds_function after the dot", {
+  res <- ds.wrapper(df = "D", ds_function = "ds.numNA", datasources = conns[c(2, 3)])
+  expect_equal(colnames(res), c("Server2.numNA", "Server3.numNA"))
+  expect_equal(dim(res), c(4L, 2L))
+  expect_equal(unname(unlist(res$Server2.numNA)), c(0, 3, 0, 3))
+  expect_equal(unname(unlist(res$Server3.numNA)), c(0, 0, 0, 3))
+})
