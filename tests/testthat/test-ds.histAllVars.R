@@ -94,3 +94,57 @@ test_that("ds.histAllVars writes a PNG for variables with mean 0, all zeros, and
     expect_false(file.exists(here::here(out, s, paste0(s, "_allna.png"))))
   }
 })
+
+test_that("ds.histAllVars skips the character variable Weight in Data4 and writes PNGs only for ID, Sex-free numeric columns", {
+  out <- paste0("histtest_", basename(tempfile()))
+  on.exit(unlink(here::here(out), recursive = TRUE), add = TRUE)
+  testthat::local_mocked_bindings(ds.histogram = function(x, ..., method = "none") graphics::plot(1),
+                                  .package = "dsBaseClient")
+  capture.output(ds.histAllVars(datasources = conns["Server4"], path = out))
+  files <- sort(basename(list.files(here::here(out, "Server4"))))
+  expect_equal(files, c("Server4_Age.png", "Server4_ID.png"))
+})
+
+test_that("ds.histAllVars creates one subdirectory per study for all four connections", {
+  out <- paste0("histtest_", basename(tempfile()))
+  on.exit(unlink(here::here(out), recursive = TRUE), add = TRUE)
+  testthat::local_mocked_bindings(ds.histogram = function(x, ..., method = "none") invisible(NULL),
+                                  .package = "dsBaseClient")
+  expect_output(ds.histAllVars(datasources = conns, path = out))
+  expect_equal(sort(list.dirs(here::here(out), full.names = FALSE, recursive = FALSE)),
+               c("Server1", "Server2", "Server3", "Server4"))
+})
+
+test_that("ds.histAllVars writes PNGs for ID, Age and Weight of Server1 and skips the factor Sex", {
+  out <- paste0("histtest_", basename(tempfile()))
+  on.exit(unlink(here::here(out), recursive = TRUE), add = TRUE)
+  testthat::local_mocked_bindings(ds.histogram = function(x, ..., method = "none") graphics::plot(1),
+                                  .package = "dsBaseClient")
+  capture.output(ds.histAllVars(datasources = conns["Server1"], path = out))
+  files <- sort(basename(list.files(here::here(out, "Server1"))))
+  expect_equal(files, c("Server1_Age.png", "Server1_ID.png", "Server1_Weight.png"))
+  expect_false(file.exists(here::here(out, "Server1", "Server1_Sex.png")))
+})
+
+test_that("ds.histAllVars reuses an existing output directory without error and keeps files already there", {
+  out <- paste0("histtest_", basename(tempfile()))
+  on.exit(unlink(here::here(out), recursive = TRUE), add = TRUE)
+  dir.create(here::here(out, "Server1"), recursive = TRUE)
+  marker <- here::here(out, "Server1", "marker.txt")
+  writeLines("keep", marker)
+  testthat::local_mocked_bindings(ds.histogram = function(x, ..., method = "none") graphics::plot(1),
+                                  .package = "dsBaseClient")
+  capture.output(ds.histAllVars(datasources = conns["Server1"], path = out))
+  expect_true(file.exists(marker))
+  expect_equal(readLines(marker), "keep")
+  expect_true(file.exists(here::here(out, "Server1", "Server1_Age.png")))
+})
+
+test_that("ds.histAllVars prints the result of the first ds.histogram call for each numeric variable", {
+  out <- paste0("histtest_", basename(tempfile()))
+  on.exit(unlink(here::here(out), recursive = TRUE), add = TRUE)
+  testthat::local_mocked_bindings(ds.histogram = function(x, ..., method = "none") "HISTMARK",
+                                  .package = "dsBaseClient")
+  printed <- capture.output(ds.histAllVars(datasources = conns["Server1"], path = out))
+  expect_equal(sum(grepl("HISTMARK", printed, fixed = TRUE)), 3)
+})
