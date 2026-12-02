@@ -37,7 +37,7 @@
 #' }
 #' @export
 
-ds.histAllVars<- function(datasources = NULL, method = "deterministic", path = "histograms") {
+ds.histAllVars<- function(datasources = NULL, method = "deterministic", path = "histograms", df = "D") {
 
 
   if(is.null(datasources)){
@@ -53,12 +53,12 @@ ds.histAllVars<- function(datasources = NULL, method = "deterministic", path = "
   dir.create(outDir, showWarnings = FALSE, recursive = TRUE)
   for (p in 1:length(datasources)){
     study <- datasources[p]
-    col <- dsBaseClient::ds.colnames("D",study)
+    col <- dsBaseClient::ds.colnames(df, study)
     studyName <- study[[1]]@name
     studyDir <- file.path(outDir, studyName)
     dir.create(studyDir, showWarnings = FALSE)
     for(i in col[[1]]) {
-      var <- paste0("D$",i)
+      var <- paste0(df, "$", i)
       a <- dsBaseClient::ds.class(var,study)
       if ((a== "numeric" || a== "integer") && dsBaseClient::ds.numNA(var,study)< dsBaseClient::ds.length(var, datasources = study)[[1]] && dsBaseClient::ds.mean(var, datasources = study)[[1]][1]){
         a <- dsBaseClient::ds.histogram(var, datasources = study, method = method)
