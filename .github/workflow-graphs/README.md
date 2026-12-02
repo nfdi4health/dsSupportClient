@@ -19,7 +19,7 @@ blocks is yours: add explanations anywhere, it is never overwritten.
 | Commit compatibility check | `commitlint.yml` | PR into dev | nfdi4health/datashield-workflows › commitlint.yml@main | Check: commit messages follow Conventional Commits |
 | R CMD Check | `R-CMD-Check.yml` | • PR into dev<br>• Weekly (Mon)<br>• Manual run | • nfdi4health/datashield-workflows › r-cmd-check.yml@main<br>• nfdi4health/datashield-workflows › workflow-keepalive.yml@main | • Check: R CMD check passes<br>• Scheduled workflows kept enabled — *only if: scheduled run* |
 | Release | `release-trigger.yml` | PR opened, synchronize, reopened, labeled into main | • nfdi4health/datashield-workflows › r-cmd-check.yml@main<br>• nfdi4health/datashield-workflows › cran-wait-check.yml@main<br>• nfdi4health/datashield-workflows › release-issues.yml@main<br>• nfdi4health/datashield-workflows › merge-pull-request.yml@main<br>• nfdi4health/datashield-workflows › create-issue.yml@main<br>• nfdi4health/datashield-workflows › trigger-release-publish.yml@main | • Check: R CMD check passes — *only if: github.head_ref == 'dev' && (github.event.action != 'labeled' \|\| github.event.label.name == 'cran-hotfix')*<br>• PR merged — *only if: needs.check.result == 'success' && needs.cran-waiting-time.result == 'success' && needs.link-issues.result == 'success'*<br>• Issue for the PR author — *if check fails*<br>• starts **Publish Release** |
-| Publish Release | `release-publish.yml` | Dispatch: release-publish | nfdi4health/datashield-workflows › package-release.yml@main | Version commit, tag and draft release |
+| Publish Release | `release-publish.yml` | Dispatch: release-publish | nfdi4health/datashield-workflows › package-release.yml@main | Version commit, tag and GitHub release |
 | Require Head Branch | `require-head-branch.yml` | PR into main | nfdi4health/datashield-workflows › require-head-branch.yml@main | Check: PR comes from dev |
 | Suggestion Choices | `suggestion-choices.yml` | PR edited | nfdi4health/datashield-workflows › suggestion-choices.yml@main | Bot branch matches the checkboxes — *only if: (startsWith(github.head_ref, 'bot-suggest/tests') \|\| startsWith(github.head_ref, 'bot-suggest/docs')) && github.event.sender.type != 'Bot'* |
 | Workflow Graphs | `workflow-graph.yml` | • Push to dev (only if: .github/workflows/\*\* changed)<br>• Manual run | nfdi4health/datashield-workflows › workflow-graphs.yml@main | • Commit on the branch — *only if: push*<br>• Note on the PR: runs on push only — *only if: pull request* |
@@ -108,7 +108,7 @@ flowchart TD
   out_release_trigger_yml_check_1(["Check: R CMD check passes"]):::outcome
   out_release_trigger_yml_on_success_2(["PR merged"]):::outcome
   out_1(["Issue for the PR author"]):::outcome
-  out_2(["Version commit, tag and<br/>draft release"]):::outcome
+  out_2(["Version commit, tag and<br/>GitHub release"]):::outcome
   wf_release_trigger_yml -- "only if:<br/>github.head_ref ==<br/>'dev' &&<br/>(github.event.action<br/>!= 'labeled' ||<br/>github.event.label.name<br/>== 'cran-hotfix')" --> out_release_trigger_yml_check_1
   out_release_trigger_yml_check_1 -- "only if:<br/>needs.check.result<br/>== 'success' &&<br/>needs.cran-waiting-<br/>time.result ==<br/>'success' &&<br/>needs.link-<br/>issues.result ==<br/>'success'" --> out_release_trigger_yml_on_success_2
   wf_release_trigger_yml -- "only if:<br/>needs.check.result<br/>== 'success' &&<br/>needs.cran-waiting-<br/>time.result ==<br/>'success' &&<br/>needs.link-<br/>issues.result ==<br/>'success'" --> out_release_trigger_yml_on_success_2
