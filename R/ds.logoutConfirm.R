@@ -2,7 +2,7 @@
 #' @description Logs out of the given DataSHIELD connections; in an interactive session it asks first.
 #' @param datasources A list of DSConnection-class objects; if NULL (the default), the existing connections are found with DSI::datashield.connections_find().
 #' @param save Logical; passed to DSI::datashield.logout() to keep the server-side workspaces. Defaults to FALSE.
-#' @return TRUE invisibly if the connections were closed, FALSE invisibly if the user declined.
+#' @return Returns TRUE invisibly after successfully logging out of all connections (this happens automatically in non-interactive sessions, or after the user confirms interactively), or FALSE invisibly if an interactive user declines the prompt; no server-side results are returned.
 #' @export
 ds.logoutConfirm <- function(datasources = NULL, save = FALSE) {
 
