@@ -21,7 +21,7 @@ blocks is yours: add explanations anywhere, it is never overwritten.
 | Release | `release-trigger.yml` | PR opened, synchronize, reopened, labeled into main | • nfdi4health/datashield-workflows › r-cmd-check.yml@main<br>• nfdi4health/datashield-workflows › cran-wait-check.yml@main<br>• nfdi4health/datashield-workflows › release-issues.yml@main<br>• nfdi4health/datashield-workflows › merge-pull-request.yml@main<br>• nfdi4health/datashield-workflows › create-issue.yml@main<br>• nfdi4health/datashield-workflows › trigger-release-publish.yml@main | • Check: R CMD check passes — *only if: github.head_ref == 'dev' && (github.event.action != 'labeled' \|\| github.event.label.name == 'cran-hotfix')*<br>• PR merged — *only if: needs.check.result == 'success' && needs.cran-waiting-time.result == 'success' && needs.link-issues.result == 'success'*<br>• Issue for the PR author — *if check fails*<br>• starts **Publish Release** |
 | Publish Release | `release-publish.yml` | Dispatch: release-publish | nfdi4health/datashield-workflows › package-release.yml@main | Version commit, tag and GitHub release |
 | Require Head Branch | `require-head-branch.yml` | PR into main | nfdi4health/datashield-workflows › require-head-branch.yml@main | Check: PR comes from dev |
-| Suggestion Choices | `suggestion-choices.yml` | PR edited | nfdi4health/datashield-workflows › suggestion-choices.yml@main | Bot branch matches the checkboxes — *only if: (startsWith(github.head_ref, 'bot-suggest/tests') \|\| startsWith(github.head_ref, 'bot-suggest/docs')) && github.event.sender.type != 'Bot'* |
+| Suggestion Choices | `suggestion-choices.yml` | PR edited, closed | nfdi4health/datashield-workflows › suggestion-choices.yml@main | Bot branch matches the checkboxes — *only if: (startsWith(github.head_ref, 'bot-suggest/tests') \|\| startsWith(github.head_ref, 'bot-suggest/docs')) && (github.event.action == 'closed' \|\| github.event.sender.type != 'Bot')* |
 | Workflow Graphs | `workflow-graph.yml` | • Push to dev (only if: .github/workflows/\*\* changed)<br>• Manual run | nfdi4health/datashield-workflows › workflow-graphs.yml@main | • Commit on the branch — *only if: push*<br>• Note on the PR: runs on push only — *only if: pull request* |
 | Implementer Timer | `implementer-timer.yml` | Dispatch: implementer-timer | nfdi4health/datashield-workflows › implementer-timer.yml@main | — |
 | Issue Label Check | `issue-label-check.yml` | issues | nfdi4health/datashield-workflows › issue-label-check.yml@main | Approval label removed, with a comment |
@@ -133,15 +133,15 @@ flowchart LR
   classDef outcome stroke-dasharray: 4 3
 ```
 
-### PR edited
+### PR edited, closed
 
-*When a pull request is edited.*
+*When a pull request is edited, closed.*
 
 ```mermaid
 %%{init: {"flowchart": {"rankSpacing": 140, "nodeSpacing": 45}}}%%
 flowchart LR
-  ev(["PR edited"])
-  wf_suggestion_choices_yml["<b>Suggestion Choices</b><br/>only if:<br/>(startsWith(github.head_ref,<br/>'bot-suggest/tests') ||<br/>startsWith(github.head_ref,<br/>'bot-suggest/docs')) &&<br/>github.event.sender.type<br/>!= 'Bot'"]
+  ev(["PR edited, closed"])
+  wf_suggestion_choices_yml["<b>Suggestion Choices</b><br/>only if:<br/>(startsWith(github.head_ref,<br/>'bot-suggest/tests') ||<br/>startsWith(github.head_ref,<br/>'bot-suggest/docs')) &&<br/>(github.event.action ==<br/>'closed' ||<br/>github.event.sender.type<br/>!= 'Bot')"]
   ev --> wf_suggestion_choices_yml
   out_1(["Bot branch matches the<br/>checkboxes"]):::outcome
   wf_suggestion_choices_yml --> out_1
