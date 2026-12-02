@@ -55,21 +55,6 @@ test_that("ds.wrapper with ds.numNA returns the number of missing values per var
   expect_equal(unname(unlist(res$Server4.numNA)), c(0, 0, 0, 0))
 })
 
-test_that("ds.wrapper with save = TRUE writes a csv overview file containing the summary", {
-  old_wd <- setwd(tempdir())
-  on.exit(setwd(old_wd), add = TRUE)
-  if (file.exists("ds.class_overview.csv")) file.remove("ds.class_overview.csv")
-  res <- ds.wrapper(df = "D", ds_function = "ds.class", datasources = conns[1:2], save = TRUE)
-  expect_true(file.exists("ds.class_overview.csv"))
-  written <- read.csv("ds.class_overview.csv", row.names = 1)
-  expect_equal(dim(written), c(4L, 2L))
-  expect_equal(rownames(written), c("ID", "Sex", "Age", "Weight"))
-  expect_equal(written$Server1.class, c("integer", "factor", "integer", "numeric"))
-  expect_equal(written$Server2.class, c("integer", "factor", "integer", "numeric"))
-  expect_equal(res, written)
-  file.remove("ds.class_overview.csv")
-})
-
 test_that("ds.wrapper column order follows the order of the supplied datasources", {
   res <- ds.wrapper(df = "D", ds_function = "ds.class", datasources = conns[c(4, 1)])
   expect_equal(colnames(res), c("Server4.class", "Server1.class"))
@@ -99,4 +84,33 @@ test_that("ds.wrapper with ds.length returns the number of elements per variable
   expect_equal(rownames(res), c("ID", "Sex", "Age", "Weight"))
   expect_equal(unname(unlist(res$Server1.length)), rep(29, 4))
   expect_equal(unname(unlist(res$Server2.length)), rep(29, 4))
+})
+
+test_that("ds.wrapper no longer accepts a save argument", {
+  expect_error(ds.wrapper(df = "D", ds_function = "ds.class", datasources = conns[1], save = TRUE),
+               "unused argument", fixed = TRUE)
+})
+
+test_that("ds.wrapper writes no csv file into the working directory", {
+  tmp <- file.path(tempdir(), "wrapper_nosave")
+  dir.create(tmp, showWarnings = FALSE)
+  old_wd <- setwd(tmp)
+  on.exit(setwd(old_wd), add = TRUE)
+  res <- ds.wrapper(df = "D", ds_function = "ds.class", datasources = conns[1:2])
+  expect_equal(dim(res), c(4L, 2L))
+  expect_equal(list.files(tmp), character(0))
+  expect_false(file.exists("ds.class_overview.csv"))
+})
+
+test_that("ds.wrapper uses the default datasources when datasources is NULL", {
+  res <- ds.wrapper(df = "D", ds_function = "ds.class")
+  expect_equal(dim(res), c(4L, 4L))
+  expect_equal(colnames(res), c("Server1.class", "Server2.class", "Server3.class", "Server4.class"))
+  expect_equal(rownames(res), c("ID", "Sex", "Age", "Weight"))
+  expect_equal(res$Server4.class, c("integer", "factor", "integer", "character"))
+})
+
+test_that("ds.wrapper errors when ds_function is given as a function object rather than a string", {
+  expect_error(ds.wrapper(df = "D", ds_function = ds.class, datasources = conns[1]),
+               "ds_function must be a single string, e.g. 'ds.class'", fixed = TRUE)
 })
