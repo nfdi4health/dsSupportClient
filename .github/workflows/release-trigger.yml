@@ -39,7 +39,7 @@ jobs:
       # built from source, which fails on the runner (not on CRAN)
       matrix-exclude: '[{"os": "macos-latest", "r-version": "devel"}]'
     secrets:
-      CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
+      codecov-token: ${{ secrets.CODECOV_TOKEN }}
 
   # Writes `Closes #n` for each issue labelled next-release into this pull
   # request's description, so the merge closes them.
@@ -66,15 +66,15 @@ jobs:
     if: needs.check.result == 'success' && needs.cran-waiting-time.result == 'success' && needs.link-issues.result == 'success'
     uses: nfdi4health/datashield-workflows/.github/workflows/merge-pull-request.yml@v1
     with:
-      pr_number: ${{ github.event.pull_request.number }}
+      pr-number: ${{ github.event.pull_request.number }}
 
   on-failure:
     needs: check
     if: needs.check.result == 'failure'
     uses: nfdi4health/datashield-workflows/.github/workflows/create-issue.yml@v1
     with:
-      pr_author: ${{ github.event.pull_request.user.login }}
-      run_url: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+      pr-author: ${{ github.event.pull_request.user.login }}
+      run-url: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
 
   trigger-release:
     needs: on-success

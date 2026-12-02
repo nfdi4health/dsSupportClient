@@ -30,7 +30,7 @@ jobs:
       # built from source, which fails on the runner (not on CRAN)
       matrix-exclude: '[{"os": "macos-latest", "r-version": "devel"}]'
     secrets:
-      CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
+      codecov-token: ${{ secrets.CODECOV_TOKEN }}
 
   keepalive:
     if: github.event_name == 'schedule'
