@@ -20,11 +20,17 @@ Imports:
   dplyr (>= 1.0.2),
   purrr,
   here,
+  htmltools,
+  base64enc,
+  grDevices,
+  graphics,
+  utils,
   methods,
   stats
 Suggests:
     rmarkdown,
     testthat (>= 3.0.0),
+    withr,
     dsBase,
     DSLite,
     DSOpal
