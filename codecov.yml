@@ -1,0 +1,3 @@
+# Coverage is still uploaded and reported as a status check;
+# only the pull request comment is switched off.
+comment: false
