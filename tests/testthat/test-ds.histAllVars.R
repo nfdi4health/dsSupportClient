@@ -61,3 +61,36 @@ test_that("ds.histAllVars resolves path relative to the project root, not the cu
   expect_false(dir.exists(file.path(tempdir(), out)))
   expect_equal(normalizePath(getwd()), normalizePath(tempdir()))
 })
+
+test_that("ds.histAllVars writes a PNG for variables with mean 0, all zeros, and skips all-missing variables", {
+  mk <- function(shift) {
+    data.frame(mean0 = rep(c(-1, 0, 1), 40),
+               allzero = rep(0, 120),
+               other = rep(c(2, 3, 4, 5), 30) + shift,
+               allna = rep(NA_real_, 120))
+  }
+  srv <- DSLite::newDSLiteServer(tables = list(T1 = mk(0), T2 = mk(1)))
+  srv$config(DSLite::defaultDSConfiguration(include = c("dsBase")))
+  srv$profile()
+  assign("mean0.srv", srv, envir = globalenv())
+  on.exit(rm("mean0.srv", envir = globalenv()), add = TRUE)
+  lg <- data.frame(server = c("M1", "M2"), url = "mean0.srv", user = "", password = "",
+                   table = c("T1", "T2"), options = "", driver = "DSLiteDriver")
+  mconns <- DSI::datashield.login(lg, assign = TRUE, symbol = "D")
+  on.exit(DSI::datashield.logout(mconns), add = TRUE)
+
+  out <- paste0("histtest_", basename(tempfile()))
+  on.exit(unlink(here::here(out), recursive = TRUE), add = TRUE)
+  # draws something, so the png device really writes a file
+  testthat::local_mocked_bindings(ds.histogram = function(x, ..., method = "none") graphics::plot(1),
+                                  .package = "dsBaseClient")
+  capture.output(ds.histAllVars(datasources = mconns, path = out))
+
+  for (s in c("M1", "M2")) {
+    for (v in c("mean0", "allzero", "other")) {
+      expect_true(file.exists(here::here(out, s, paste0(s, "_", v, ".png"))),
+                  info = paste(s, v))
+    }
+    expect_false(file.exists(here::here(out, s, paste0(s, "_allna.png"))))
+  }
+})
