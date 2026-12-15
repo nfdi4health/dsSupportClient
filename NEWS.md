@@ -9,7 +9,6 @@
 ### Features
 
 * add path argument to ds.histAllVars, use method in both histogram calls, never change the working directory ([6f119b1](https://github.com/nfdi4health/dsSupportClient/commit/6f119b195900a91016ddb5a75b3046715c51213b)), closes [#58](https://github.com/nfdi4health/dsSupportClient/issues/58)
-* testing claude integration with github actions and federated identity setup ([41e58fa](https://github.com/nfdi4health/dsSupportClient/commit/41e58fa0aa54b0883fe7e83ec5a87e7a21abe0c9))
 
 ### Bug Fixes
 
