@@ -25,7 +25,7 @@ blocks is yours: add explanations anywhere, it is never overwritten.
 | Workflow Graphs | `workflow-graph.yml` | • Push to dev (only if: .github/workflows/\*\* changed)<br>• Manual run | nfdi4health/datashield-workflows › workflow-graphs.yml@v1 | • Commit on the branch — *only if: push*<br>• Note on the PR: runs on push only — *only if: pull request* |
 | Implementer Timer | `implementer-timer.yml` | Dispatch: implementer-timer | nfdi4health/datashield-workflows › implementer-timer.yml@v1 | — |
 | Issue Label Check | `issue-label-check.yml` | issues | nfdi4health/datashield-workflows › issue-label-check.yml@v1 | Approval label removed, with a comment |
-| Issue Triage | `issue-triage.yml` | • issues<br>• issue_comment | nfdi4health/datashield-workflows › issue-triage.yml@v1 | Triage comment on the issue |
+| Issue Triage | `issue-triage.yml` | • issues<br>• issue_comment | nfdi4health/datashield-workflows › issue-triage.yml@v1 | Triage comment on the issue — *only if: !github.event.issue.pull_request && (github.event.action != 'labeled' \|\| github.event.label.name == 'bot-triage')* |
 
 ## Events
 
@@ -205,7 +205,7 @@ flowchart LR
   ev(["issues"])
   wf_issue_label_check_yml["<b>Issue Label Check</b>"]
   ev --> wf_issue_label_check_yml
-  wf_issue_triage_yml["<b>Issue Triage</b>"]
+  wf_issue_triage_yml["<b>Issue Triage</b><br/>only if:<br/>!github.event.issue.pull_request<br/>&& (github.event.action !=<br/>'labeled' ||<br/>github.event.label.name ==<br/>'bot-triage')"]
   ev --> wf_issue_triage_yml
   out_1(["Approval label removed,<br/>with a comment"]):::outcome
   out_2(["Triage comment on the<br/>issue"]):::outcome
@@ -222,7 +222,7 @@ flowchart LR
 %%{init: {"flowchart": {"rankSpacing": 140, "nodeSpacing": 45}}}%%
 flowchart LR
   ev(["issue_comment"])
-  wf_issue_triage_yml["<b>Issue Triage</b>"]
+  wf_issue_triage_yml["<b>Issue Triage</b><br/>only if:<br/>!github.event.issue.pull_request<br/>&& (github.event.action !=<br/>'labeled' ||<br/>github.event.label.name ==<br/>'bot-triage')"]
   ev --> wf_issue_triage_yml
   out_1(["Triage comment on the<br/>issue"]):::outcome
   wf_issue_triage_yml --> out_1
