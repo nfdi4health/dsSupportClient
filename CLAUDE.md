@@ -88,9 +88,24 @@ it has intentionally been the crash-test dummy for every bug found so far.
   done — its commit history is entirely CI-testing noise (`ci: test`,
   `ci: test2`, etc.), not real work.
 
+## No authors in the function help (user, 2026-12-15)
+
+Functions carry no `@author` line: people are credited in `DESCRIPTION`
+(`Authors@R`), and who changed what is in the commit history. The lines
+went out of date (`ds.wrapper` was changed by others since) and only
+three of the five functions had one. Don't add them back, in new
+functions either.
+
+The one exception in kind: `ds.rse` has a section "Origin" in its help,
+because Demetris Avraam's part came as an analysis script and so isn't
+in the commit history. `DESCRIPTION` names no function in a person's
+comment.
+
 ## TO DO: first real release and CRAN (user, 2026-11-12)
 
-Not before the user and the co-author have gone through everything.
+Releases are switched on (user, 2026-12-15: enough has been gone through,
+and further changes are fine as long as the package builds). The next
+`dev` → `main` pull request releases 2.0.0.
 
 1. **Everything in order first, before the first real release** (user,
    2026-11-12) — the CRAN preparation too, even if the first submission
@@ -102,31 +117,53 @@ Not before the user and the co-author have gone through everything.
      on pull requests into `dev`, weekly and by hand, and the release check
      in `release-trigger.yml`, both with R release and devel, macOS with
      R-devel left out: no binaries there; R-devel not on pull requests into
-     `dev`, where it took about 22 minutes on ubuntu). The PDF manual is
+     `dev`, where it took about 22 minutes on ubuntu). macOS only by hand
+     and in the release check (user, 2026-12-15: about a quarter of the
+     macOS jobs got no runner from GitHub, which fails the run); pull
+     requests into `dev` and the weekly run check ubuntu and windows.
+     The PDF manual is
      built only on Linux and macOS with the released R (on Windows and
      R-devel R CMD check's manual build failed with TinyTeX; decided
      2026-11-30 to leave it): before a submission, check Windows with
      win-builder (`devtools::check_win_devel()`), which builds the manual
      as CRAN does;
-   - a `cran-comments.md` (check results, "This is a new submission");
+   - a `cran-comments.md` (added 2026-12-15, with the results of that
+     day's checks: only the "New submission" note; before the first
+     submission, bring the results up to date and add win-builder's);
    - the CRAN workflows of datashield-workflows #68 in the release chain
      (`cran-wait-check.yml` added 2026-12-01, with the `labeled` rerun for
-     `cran-hotfix`; `cran-submit.yml` still to add),
+     `cran-hotfix`; `cran-submit.yml` added 2026-12-15 as a dry run),
      harmless until the first submission, so they have run many times by
      then: `cran-wait-check.yml` on PRs into `main` (passes while the
      package isn't on CRAN; later 60 days, `cran-hotfix` label to
      override) and `cran-submit.yml` after each release as `dry-run`
      (builds the package and shows what would be sent, sends nothing).
+   - `release-publish.yml`: the job `update-dev` (added 2026-12-15) moves
+     `dev` forward to `main` after each run of the release chain, or opens
+     a pull request into `dev` when `dev` got commits meanwhile (merge
+     that one with a merge commit). While releases are dry runs it only
+     brings the merge commit along; from the first real release also the
+     commit with the new version and `NEWS.md`.
 2. **Then the first real release: 2.0.0.** Breaking changes already reached `main`,
    but no commit since the `1.0.0` tag is marked as breaking, so a release
    from today's state would be 1.1.0. Plan: the PR into `dev` that removes
    `dry-run: true` from `.github/workflows/release-publish.yml` carries
-   the marker (`ci!: switch on real releases` with a `BREAKING CHANGE:`
-   footer listing what changed for users: renamed arguments, changed or
-   removed functions — drafted from the difference between `1.0.0` and
-   `dev`, checked by the user). The footer goes into the release notes
-   and `NEWS.md`. The `dev` → `main` merge must keep the commit message
-   (a normal merge, not a squash with another title).
+   the marker (`ci!: switch on real releases` with a `BREAKING-CHANGE:`
+   footer listing what changed for users: `ds.wrapper()`'s `ds_function`
+   as a string, `ds.histAllVars()`'s `path` — drafted from the difference
+   between `1.0.0` and `dev`, checked by the user; done 2026-12-15). The
+   footer goes into the release notes and `NEWS.md`. The `dev` → `main`
+   merge must keep the commit message (a normal merge, not a squash with
+   another title). A breaking footer comes last, after the co-author
+   lines, and is written `BREAKING-CHANGE:` with its further lines
+   indented: semantic-release takes every line after it into the release
+   notes, and with `BREAKING CHANGE:` (a space) git no longer reads the
+   lines before it as trailers.
+   **After 2.0.0 is out** (user, 2026-12-15): take the line of the old
+   test commit ("testing claude integration with github actions and
+   federated identity setup", 41e58fa) out of `NEWS.md` with a small pull
+   request into `dev`, and out of the GitHub release's text. Later
+   releases only add their notes above the existing file, so it stays out.
 3. **Versions on GitHub first, CRAN submissions later:** real releases (tags, GitHub
    releases, `NEWS.md`) from 2.0.0; the first CRAN submission maybe only
    at a later 2.0.x (e.g. 2.0.7), once things have settled: then

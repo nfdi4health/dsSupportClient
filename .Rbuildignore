@@ -7,3 +7,4 @@
 ^package\.json$
 ^package-lock\.json$
 ^cran-comments\.md$
+^codecov\.yml$

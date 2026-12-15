@@ -46,13 +46,10 @@ builder$append(server = "study3",
 logindata <- builder$build()
 connections <- DSI::datashield.login(logins = logindata, assign = TRUE, symbol = "D")
 
-ds.wrapper(df = "D", ds_function = ds.class)
+ds.wrapper(df = "D", ds_function = "ds.class")
 
-ds.wrapper(df = "D", ds_function = ds.numNA)
+ds.wrapper(df = "D", ds_function = "ds.numNA")
 
 datashield.logout(connections)
 }
-}
-\author{
-Sofia Siampani (Max-Delbrueck-Center, Berlin), Florian Schwarz (German Institute of Human Nutrition, Potsdam-Rehbruecke)
 }

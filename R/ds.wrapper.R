@@ -6,7 +6,6 @@
 #' @param datasources A list of DSConnection-class objects obtained after login. If not specified, the default set of connections is used, as returned by datashield.connections_find.
 #' @param save Logical; if TRUE the resulting summary table is written to a CSV file in the current working directory. Defaults to FALSE.
 #' @return Returns a data.frame to the caller, with one row per variable in df (row names set to variable names) and one column per connected study (named "<study name>.<function suffix>"), holding the per-variable, per-study output of ds_function; if save = TRUE this same table is also written as a CSV file named "<ds_function>_overview.csv" in the current working directory as a side effect. Because the table only assembles values already returned by the (disclosure-controlled) ds_function calls, ds.wrapper itself performs no additional disclosure filtering.
-#' @author Sofia Siampani (Max-Delbrueck-Center, Berlin), Florian Schwarz (German Institute of Human Nutrition, Potsdam-Rehbruecke)
 #' @import dplyr
 #' @import purrr
 #' @importFrom utils write.csv
@@ -32,9 +31,9 @@
 #' logindata <- builder$build()
 #' connections <- DSI::datashield.login(logins = logindata, assign = TRUE, symbol = "D")
 #' 
-#' ds.wrapper(df = "D", ds_function = ds.class)
+#' ds.wrapper(df = "D", ds_function = "ds.class")
 #' 
-#' ds.wrapper(df = "D", ds_function = ds.numNA)
+#' ds.wrapper(df = "D", ds_function = "ds.numNA")
 #'
 #' datashield.logout(connections)
 #' }

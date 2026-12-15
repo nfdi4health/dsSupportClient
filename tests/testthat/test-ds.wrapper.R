@@ -30,9 +30,9 @@ test_that("ds.wrapper errors when ds_function is NULL", {
 })
 
 test_that("ds.wrapper errors when datasources is not a list of DSConnection objects", {
-  expect_error(ds.wrapper(df = "D", ds_function = ds.class, datasources = "Server1"),
+  expect_error(ds.wrapper(df = "D", ds_function = "ds.class", datasources = "Server1"),
                "The 'datasources' were expected to be a list of DSConnection-class objects", fixed = TRUE)
-  expect_error(ds.wrapper(df = "D", ds_function = ds.class, datasources = list(1, 2)),
+  expect_error(ds.wrapper(df = "D", ds_function = "ds.class", datasources = list(1, 2)),
                "The 'datasources' were expected to be a list of DSConnection-class objects", fixed = TRUE)
 })
 
@@ -79,7 +79,7 @@ test_that("ds.wrapper column order follows the order of the supplied datasources
 })
 
 test_that("ds.wrapper errors when the data.frame name does not exist on the server", {
-  expect_error(ds.wrapper(df = "NotThere", ds_function = ds.class, datasources = conns[1]))
+  expect_error(ds.wrapper(df = "NotThere", ds_function = "ds.class", datasources = conns[1]))
 })
 
 test_that("ds.wrapper errors when ds_function is not a single string", {
@@ -99,4 +99,35 @@ test_that("ds.wrapper with ds.length returns the number of elements per variable
   expect_equal(rownames(res), c("ID", "Sex", "Age", "Weight"))
   expect_equal(unname(unlist(res$Server1.length)), rep(29, 4))
   expect_equal(unname(unlist(res$Server2.length)), rep(29, 4))
+})
+
+test_that("ds.wrapper defaults df to 'D' and datasources to the connections found, returning classes for all four servers", {
+  res <- ds.wrapper(ds_function = "ds.class")
+  expect_equal(dim(res), c(4L, 4L))
+  expect_equal(colnames(res), c("Server1.class", "Server2.class", "Server3.class", "Server4.class"))
+  expect_equal(rownames(res), c("ID", "Sex", "Age", "Weight"))
+  expect_equal(res$Server1.class, c("integer", "factor", "integer", "numeric"))
+  expect_equal(res$Server4.class, c("integer", "factor", "integer", "character"))
+})
+
+test_that("ds.wrapper with save = TRUE prints the message naming the saved overview file", {
+  old_wd <- setwd(tempdir())
+  on.exit(setwd(old_wd), add = TRUE)
+  if (file.exists("ds.length_overview.csv")) file.remove("ds.length_overview.csv")
+  expect_output(ds.wrapper(df = "D", ds_function = "ds.length", datasources = conns[1], save = TRUE),
+                "ds.length_overview.csv", fixed = TRUE)
+  expect_true(file.exists("ds.length_overview.csv"))
+  written <- read.csv("ds.length_overview.csv", row.names = 1)
+  expect_equal(dim(written), c(4L, 1L))
+  expect_equal(written$Server1.length, rep(29, 4))
+  file.remove("ds.length_overview.csv")
+})
+
+test_that("ds.wrapper errors when ds_function names a function that is not a DataSHIELD client function", {
+  expect_error(ds.wrapper(df = "D", ds_function = "sum", datasources = conns[1]))
+})
+
+test_that("ds.wrapper errors when ds_function is not a character vector", {
+  expect_error(ds.wrapper(df = "D", ds_function = 42, datasources = conns[1]),
+               "ds_function must be a single string, e.g. 'ds.class'", fixed = TRUE)
 })

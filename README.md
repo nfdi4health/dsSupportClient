@@ -6,6 +6,7 @@
 <!-- badges: start -->
 
 [![R-CMD-check](https://github.com/nfdi4health/dsSupportClient/actions/workflows/R-CMD-Check.yml/badge.svg)](https://github.com/nfdi4health/dsSupportClient/actions/workflows/R-CMD-Check.yml)
+[![codecov](https://codecov.io/gh/nfdi4health/dsSupportClient/graph/badge.svg)](https://app.codecov.io/gh/nfdi4health/dsSupportClient)
 <!-- badges: end -->
 
 The `dsSupportClient` package offers a set of client-side functions that
@@ -56,5 +57,5 @@ This is a basic example on how to use it:
 
 ``` r
 library(dsSupportClient)
-ds.wrapper(ds_function = ds.class, datasources = connections, df = "D")
+ds.wrapper(ds_function = "ds.class", datasources = connections, df = "D")
 ```
