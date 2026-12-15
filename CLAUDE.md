@@ -90,7 +90,9 @@ it has intentionally been the crash-test dummy for every bug found so far.
 
 ## TO DO: first real release and CRAN (user, 2026-11-12)
 
-Not before the user and the co-author have gone through everything.
+Releases are switched on (user, 2026-12-15: enough has been gone through,
+and further changes are fine as long as the package builds). The next
+`dev` → `main` pull request releases 2.0.0.
 
 1. **Everything in order first, before the first real release** (user,
    2026-11-12) — the CRAN preparation too, even if the first submission
@@ -133,12 +135,22 @@ Not before the user and the co-author have gone through everything.
    but no commit since the `1.0.0` tag is marked as breaking, so a release
    from today's state would be 1.1.0. Plan: the PR into `dev` that removes
    `dry-run: true` from `.github/workflows/release-publish.yml` carries
-   the marker (`ci!: switch on real releases` with a `BREAKING CHANGE:`
-   footer listing what changed for users: renamed arguments, changed or
-   removed functions — drafted from the difference between `1.0.0` and
-   `dev`, checked by the user). The footer goes into the release notes
-   and `NEWS.md`. The `dev` → `main` merge must keep the commit message
-   (a normal merge, not a squash with another title).
+   the marker (`ci!: switch on real releases` with a `BREAKING-CHANGE:`
+   footer listing what changed for users: `ds.wrapper()`'s `ds_function`
+   as a string, `ds.histAllVars()`'s `path` — drafted from the difference
+   between `1.0.0` and `dev`, checked by the user; done 2026-12-15). The
+   footer goes into the release notes and `NEWS.md`. The `dev` → `main`
+   merge must keep the commit message (a normal merge, not a squash with
+   another title). A breaking footer comes last, after the co-author
+   lines, and is written `BREAKING-CHANGE:` with its further lines
+   indented: semantic-release takes every line after it into the release
+   notes, and with `BREAKING CHANGE:` (a space) git no longer reads the
+   lines before it as trailers.
+   **After 2.0.0 is out** (user, 2026-12-15): take the line of the old
+   test commit ("testing claude integration with github actions and
+   federated identity setup", 41e58fa) out of `NEWS.md` with a small pull
+   request into `dev`, and out of the GitHub release's text. Later
+   releases only add their notes above the existing file, so it stays out.
 3. **Versions on GitHub first, CRAN submissions later:** real releases (tags, GitHub
    releases, `NEWS.md`) from 2.0.0; the first CRAN submission maybe only
    at a later 2.0.x (e.g. 2.0.7), once things have settled: then
