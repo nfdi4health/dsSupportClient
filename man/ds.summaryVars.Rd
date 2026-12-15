@@ -63,6 +63,3 @@ datashield.logout(connections)
 
 }
 }
-\author{
-Sofia Siampani, Florian Schwarz
-}

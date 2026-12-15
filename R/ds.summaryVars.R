@@ -6,8 +6,7 @@
 #' If the \code{datasources} argument is not specified the default set of connections will be
 #' used: see \code{\link[DSI]{datashield.connections_default}}.
 #' @param save Logical; if TRUE, the per-study summary table is additionally written to a CSV file named '<study>_summary.csv' in the current working directory via utils::write.csv. Default is FALSE.
-#' @return A named list with one element per connected study (named using the study's DSConnection name), each a data.frame with one row per qualifying numeric/integer variable and columns for the summary statistics returned by ds.summary plus a 'Standard deviation' column; if save is TRUE, each study's data.frame is also written as a CSV file in the current working directory as a side effect.
-#' @author Sofia Siampani, Florian Schwarz
+#' @return a list with the summary of each variable
 #' @import methods
 #' @importFrom utils write.csv
 #' @examples
