@@ -7,7 +7,6 @@
 #' used: see \code{\link[DSI]{datashield.connections_default}}.
 #' @param save Logical; if TRUE, the per-study summary table is additionally written to a CSV file named '<study>_summary.csv' in the current working directory via utils::write.csv. Default is FALSE.
 #' @return a list with the summary of each variable
-#' @author Sofia Siampani, Florian Schwarz
 #' @import methods
 #' @importFrom utils write.csv
 #' @examples

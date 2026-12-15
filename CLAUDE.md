@@ -88,6 +88,19 @@ it has intentionally been the crash-test dummy for every bug found so far.
   done — its commit history is entirely CI-testing noise (`ci: test`,
   `ci: test2`, etc.), not real work.
 
+## No authors in the function help (user, 2026-12-15)
+
+Functions carry no `@author` line: people are credited in `DESCRIPTION`
+(`Authors@R`), and who changed what is in the commit history. The lines
+went out of date (`ds.wrapper` was changed by others since) and only
+three of the five functions had one. Don't add them back, in new
+functions either.
+
+The one exception in kind: `ds.rse` has a section "Origin" in its help,
+because Demetris Avraam's part came as an analysis script and so isn't
+in the commit history. `DESCRIPTION` names no function in a person's
+comment.
+
 ## TO DO: first real release and CRAN (user, 2026-11-12)
 
 Releases are switched on (user, 2026-12-15: enough has been gone through,
