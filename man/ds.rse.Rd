@@ -24,6 +24,10 @@ Fits a Gaussian GLM on server-side data via ds.glm and computes heteroscedastici
 \details{
 For type = "split" the function calls ds.glm once per study and reconstructs study-specific design matrices and residuals via a sequence of dsBase/dsSupport assign and aggregate calls (ds.cbind, ds.completeCases, ds.make, ds.matrixMult, ds.matrixInvert, ds.matrixDiag, ds.meanSdGp, among others) to derive HC1 sandwich variance estimates locally from the returned summaries. For type = "combine" it instead fits a single pooled ds.glm model and builds the cross-product matrices XTX and XTOmegaX across all datasources (using ds.dataFrame, ds.rowColCalc, ds.mean and dplyr::left_join to assemble the matrices), before combining them locally with solve() to obtain the pooled HC1 robust variance-covariance matrix. No single server-side aggregate/assign function is dispatched for the robust standard error calculation itself; this client function orchestrates many existing dsBase/dsSupport server-side calls and finishes the sandwich-estimator arithmetic locally in R.
 }
-\author{
-Demetris Avraam, Sofia Siampani, Florian Schwarz
+\section{Origin}{
+
+The calculation of the robust standard errors was developed by
+Demetris Avraam as an analysis script and later turned into this
+function.
 }
+

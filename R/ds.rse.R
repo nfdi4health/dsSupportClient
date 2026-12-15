@@ -6,7 +6,10 @@
 #' @param type A character string, either "split" (the default) to compute robust standard errors separately for each study, or "combine" to pool all studies into one estimate; any other value causes the function to fall through without computation and implicitly return NULL.
 #' @param data A character string giving the name of a data frame on the server-side (as assigned via datashield.assign) containing the variables referenced in formula.
 #' @return For type = "split", a named list (one element per study, named after each DSConnection) of data frames giving, for every model coefficient, the estimate, HC1 robust standard error, z-statistic, p-value and 95% confidence limits. For type = "combine", a single pooled data frame with the same columns plus the number of valid observations (Nvalid); if type is neither "split" nor "combine" the function returns NULL (falling through both branches) and performs no computation.
-#' @author Demetris Avraam, Sofia Siampani, Florian Schwarz
+#' @section Origin:
+#' The calculation of the robust standard errors was developed by
+#' Demetris Avraam as an analysis script and later turned into this
+#' function.
 #' @export
 ds.rse <- function(formula, datasources, type = "split", data) {
 

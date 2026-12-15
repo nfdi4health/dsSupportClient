@@ -53,6 +53,3 @@ ds.wrapper(df = "D", ds_function = "ds.numNA")
 datashield.logout(connections)
 }
 }
-\author{
-Sofia Siampani, Florian Schwarz
-}

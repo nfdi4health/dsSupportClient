@@ -88,21 +88,18 @@ it has intentionally been the crash-test dummy for every bug found so far.
   done — its commit history is entirely CI-testing noise (`ci: test`,
   `ci: test2`, etc.), not real work.
 
-## OPEN: authors in the function help (user, 2026-12-15)
+## No authors in the function help (user, 2026-12-15)
 
-Undecided; the user asks someone first. Until then nothing changes:
-- the `@author` lines stay in `R/ds.rse.R`, `R/ds.summaryVars.R` and
-  `R/ds.wrapper.R` (names only, the institutes were removed 2026-12-15);
-  nobody is removed from them;
-- `DESCRIPTION` names no function in a person's comment (no
-  `comment = "ds.rse()"` for Demetris Avraam).
+Functions carry no `@author` line: people are credited in `DESCRIPTION`
+(`Authors@R`), and who changed what is in the commit history. The lines
+went out of date (`ds.wrapper` was changed by others since) and only
+three of the five functions had one. Don't add them back, in new
+functions either.
 
-The question: keep authors per function at all, or credit people only in
-`DESCRIPTION`. For removing: the lines go out of date (`ds.wrapper` was
-changed by others since), only three of the five functions have one, and
-CRAN and `citation()` read `DESCRIPTION`. For keeping: DataSHIELD's
-convention (dsBaseClient has an author on 128 of 143 help pages, mostly
-"DataSHIELD Development Team"; dplyr 1 of 112, ggplot2 2 of 226).
+The one exception in kind: `ds.rse` has a section "Origin" in its help,
+because Demetris Avraam's part came as an analysis script and so isn't
+in the commit history. `DESCRIPTION` names no function in a person's
+comment.
 
 ## TO DO: first real release and CRAN (user, 2026-11-12)
 
