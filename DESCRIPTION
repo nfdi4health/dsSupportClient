@@ -3,9 +3,11 @@ Type: Package
 Title: Descriptive Functions for 'DataSHIELD'
 Version: 1.1.0
 Authors@R: c(
-    person("Sofia", "Siampani", email = "SofiaMaria.Siampani@mdc-berlin.de", role = "aut"),
+    person("Sofia", "Siampani", role = "aut", comment = "original author, maintainer 2022-2025"),
     person("Florian", "Schwarz", email = "Florian.Schwarz@dife.de", role = c("aut", "cre"), comment = c(ORCID = "0000-0002-1088-4773")),
-    person("Demetris", "Avraam"))
+    person("Demetris", "Avraam", role = "aut"),
+    person("Konstantinos", "Tzanakis", role = "aut"),
+    person("Olly", "Butters", role = "ctb"))
 License: GPL-3
 Description: Convenience functions for analysts working with 'DataSHIELD',
     which analyses data held on separate servers without the data leaving
