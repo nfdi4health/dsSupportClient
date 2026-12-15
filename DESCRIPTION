@@ -1,7 +1,7 @@
 Package: dsSupportClient
 Type: Package
 Title: Descriptive Functions for 'DataSHIELD'
-Version: 1.1.0
+Version: 2.0.0
 Authors@R: c(
     person("Sofia", "Siampani", role = "aut", comment = "original author, maintainer 2022-2025"),
     person("Florian", "Schwarz", email = "Florian.Schwarz@dife.de", role = c("aut", "cre"), comment = c(ORCID = "0000-0002-1088-4773")),
