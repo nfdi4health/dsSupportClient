@@ -134,6 +134,11 @@ and further changes are fine as long as the package builds). The next
    indented: semantic-release takes every line after it into the release
    notes, and with `BREAKING CHANGE:` (a space) git no longer reads the
    lines before it as trailers.
+   **After 2.0.0 is out** (user, 2026-12-15): take the line of the old
+   test commit ("testing claude integration with github actions and
+   federated identity setup", 41e58fa) out of `NEWS.md` with a small pull
+   request into `dev`, and out of the GitHub release's text. Later
+   releases only add their notes above the existing file, so it stays out.
 3. **Versions on GitHub first, CRAN submissions later:** real releases (tags, GitHub
    releases, `NEWS.md`) from 2.0.0; the first CRAN submission maybe only
    at a later 2.0.x (e.g. 2.0.7), once things have settled: then
