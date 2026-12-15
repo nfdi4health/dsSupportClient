@@ -102,7 +102,11 @@ Not before the user and the co-author have gone through everything.
      on pull requests into `dev`, weekly and by hand, and the release check
      in `release-trigger.yml`, both with R release and devel, macOS with
      R-devel left out: no binaries there; R-devel not on pull requests into
-     `dev`, where it took about 22 minutes on ubuntu). The PDF manual is
+     `dev`, where it took about 22 minutes on ubuntu). macOS only by hand
+     and in the release check (user, 2026-12-15: about a quarter of the
+     macOS jobs got no runner from GitHub, which fails the run); pull
+     requests into `dev` and the weekly run check ubuntu and windows.
+     The PDF manual is
      built only on Linux and macOS with the released R (on Windows and
      R-devel R CMD check's manual build failed with TinyTeX; decided
      2026-11-30 to leave it): before a submission, check Windows with
@@ -119,6 +123,12 @@ Not before the user and the co-author have gone through everything.
      package isn't on CRAN; later 60 days, `cran-hotfix` label to
      override) and `cran-submit.yml` after each release as `dry-run`
      (builds the package and shows what would be sent, sends nothing).
+   - `release-publish.yml`: the job `update-dev` (added 2026-12-15) moves
+     `dev` forward to `main` after each run of the release chain, or opens
+     a pull request into `dev` when `dev` got commits meanwhile (merge
+     that one with a merge commit). While releases are dry runs it only
+     brings the merge commit along; from the first real release also the
+     commit with the new version and `NEWS.md`.
 2. **Then the first real release: 2.0.0.** Breaking changes already reached `main`,
    but no commit since the `1.0.0` tag is marked as breaking, so a release
    from today's state would be 1.1.0. Plan: the PR into `dev` that removes
