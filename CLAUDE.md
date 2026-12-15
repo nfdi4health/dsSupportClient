@@ -104,8 +104,10 @@ comment.
 ## TO DO: first real release and CRAN (user, 2026-11-12)
 
 Releases are switched on (user, 2026-12-15: enough has been gone through,
-and further changes are fine as long as the package builds). The next
-`dev` → `main` pull request releases 2.0.0.
+and further changes are fine as long as the package builds). **2.0.0 was
+released on 2026-12-15** (pull request #153), the first real release:
+tag, GitHub release, `NEWS.md`, the CRAN submission as a dry run, and
+`dev` moved forward to `main` by `update-dev`.
 
 1. **Everything in order first, before the first real release** (user,
    2026-11-12) — the CRAN preparation too, even if the first submission
@@ -159,11 +161,12 @@ and further changes are fine as long as the package builds). The next
    indented: semantic-release takes every line after it into the release
    notes, and with `BREAKING CHANGE:` (a space) git no longer reads the
    lines before it as trailers.
-   **After 2.0.0 is out** (user, 2026-12-15): take the line of the old
-   test commit ("testing claude integration with github actions and
-   federated identity setup", 41e58fa) out of `NEWS.md` with a small pull
-   request into `dev`, and out of the GitHub release's text. Later
-   releases only add their notes above the existing file, so it stays out.
+   The line of the old test commit ("testing claude integration with
+   github actions and federated identity setup", 41e58fa) was taken out
+   of `NEWS.md` afterwards (user, 2026-12-15); the GitHub release's text
+   is edited by hand by the user (Claude Code sessions may not edit
+   releases). Later releases only add their notes above the existing
+   file, so it stays out.
 3. **Versions on GitHub first, CRAN submissions later:** real releases (tags, GitHub
    releases, `NEWS.md`) from 2.0.0; the first CRAN submission maybe only
    at a later 2.0.x (e.g. 2.0.7), once things have settled: then
