@@ -17,3 +17,17 @@ jobs:
     secrets:
       app-client-id: ${{ secrets.APP_CLIENT_ID }}
       app-private-key: ${{ secrets.APP_PRIVATE_KEY }}
+
+  # After the release, dev is brought in line with main, which the release
+  # leaves ahead by the merge commit and the commit with the new version.
+  # A fast-forward (dev is moved to main's commit, no new commit) when
+  # nothing was merged into dev meanwhile, else a pull request into dev.
+  update-dev:
+    needs: release
+    permissions:
+      contents: write
+      pull-requests: write
+    uses: nfdi4health/datashield-workflows/.github/workflows/release-update-branch.yml@v1
+    secrets:
+      app-client-id: ${{ secrets.APP_CLIENT_ID }}
+      app-private-key: ${{ secrets.APP_PRIVATE_KEY }}

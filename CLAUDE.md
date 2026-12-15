@@ -117,6 +117,12 @@ Not before the user and the co-author have gone through everything.
      package isn't on CRAN; later 60 days, `cran-hotfix` label to
      override) and `cran-submit.yml` after each release as `dry-run`
      (builds the package and shows what would be sent, sends nothing).
+   - `release-publish.yml`: the job `update-dev` (added 2026-12-15) moves
+     `dev` forward to `main` after each run of the release chain, or opens
+     a pull request into `dev` when `dev` got commits meanwhile (merge
+     that one with a merge commit). While releases are dry runs it only
+     brings the merge commit along; from the first real release also the
+     commit with the new version and `NEWS.md`.
 2. **Then the first real release: 2.0.0.** Breaking changes already reached `main`,
    but no commit since the `1.0.0` tag is marked as breaking, so a release
    from today's state would be 1.1.0. Plan: the PR into `dev` that removes
