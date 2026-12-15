@@ -30,9 +30,9 @@ test_that("ds.wrapper errors when ds_function is NULL", {
 })
 
 test_that("ds.wrapper errors when datasources is not a list of DSConnection objects", {
-  expect_error(ds.wrapper(df = "D", ds_function = ds.class, datasources = "Server1"),
+  expect_error(ds.wrapper(df = "D", ds_function = "ds.class", datasources = "Server1"),
                "The 'datasources' were expected to be a list of DSConnection-class objects", fixed = TRUE)
-  expect_error(ds.wrapper(df = "D", ds_function = ds.class, datasources = list(1, 2)),
+  expect_error(ds.wrapper(df = "D", ds_function = "ds.class", datasources = list(1, 2)),
                "The 'datasources' were expected to be a list of DSConnection-class objects", fixed = TRUE)
 })
 
@@ -79,7 +79,7 @@ test_that("ds.wrapper column order follows the order of the supplied datasources
 })
 
 test_that("ds.wrapper errors when the data.frame name does not exist on the server", {
-  expect_error(ds.wrapper(df = "NotThere", ds_function = ds.class, datasources = conns[1]))
+  expect_error(ds.wrapper(df = "NotThere", ds_function = "ds.class", datasources = conns[1]))
 })
 
 test_that("ds.wrapper errors when ds_function is not a single string", {
