@@ -102,7 +102,11 @@ Not before the user and the co-author have gone through everything.
      on pull requests into `dev`, weekly and by hand, and the release check
      in `release-trigger.yml`, both with R release and devel, macOS with
      R-devel left out: no binaries there; R-devel not on pull requests into
-     `dev`, where it took about 22 minutes on ubuntu). The PDF manual is
+     `dev`, where it took about 22 minutes on ubuntu). macOS only by hand
+     and in the release check (user, 2026-12-15: about a quarter of the
+     macOS jobs got no runner from GitHub, which fails the run); pull
+     requests into `dev` and the weekly run check ubuntu and windows.
+     The PDF manual is
      built only on Linux and macOS with the released R (on Windows and
      R-devel R CMD check's manual build failed with TinyTeX; decided
      2026-11-30 to leave it): before a submission, check Windows with
