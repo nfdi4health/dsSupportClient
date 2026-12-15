@@ -6,6 +6,7 @@
 #' @param type A character string, either "split" (the default) to compute robust standard errors separately for each study, or "combine" to pool all studies into one estimate; any other value causes the function to return NULL invisibly with no computation performed.
 #' @param data A character string giving the name of a data frame on the server-side (as assigned via datashield.assign) containing the variables referenced in formula.
 #' @return robust standard errors of the formula
+#' @author Demetris Avraam, Sofia Siampani, Florian Schwarz
 #' @export
 ds.rse <- function(formula, datasources, type = "split", data) {
 
