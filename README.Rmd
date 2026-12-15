@@ -17,6 +17,7 @@ knitr::opts_chunk$set(
 
 <!-- badges: start -->
 [![R-CMD-check](https://github.com/nfdi4health/dsSupportClient/actions/workflows/R-CMD-Check.yml/badge.svg)](https://github.com/nfdi4health/dsSupportClient/actions/workflows/R-CMD-Check.yml)
+[![codecov](https://codecov.io/gh/nfdi4health/dsSupportClient/graph/badge.svg)](https://app.codecov.io/gh/nfdi4health/dsSupportClient)
 <!-- badges: end -->
 
 The `dsSupportClient` package offers a set of client-side functions that wrap around DataSHIELD functions from `dsBase`.  It is designed to streamline the production of descriptive statistics across multiple harmonized datasets. Some functions are still in development and may be refined based on user feedback.
