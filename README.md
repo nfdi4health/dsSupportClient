@@ -56,5 +56,5 @@ This is a basic example on how to use it:
 
 ``` r
 library(dsSupportClient)
-ds.wrapper(ds_function = ds.class, datasources = connections, df = "D")
+ds.wrapper(ds_function = "ds.class", datasources = connections, df = "D")
 ```
