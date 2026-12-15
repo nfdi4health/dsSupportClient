@@ -54,5 +54,5 @@ datashield.logout(connections)
 }
 }
 \author{
-Sofia Siampani (Max-Delbrueck-Center, Berlin), Florian Schwarz (German Institute of Human Nutrition, Potsdam-Rehbruecke)
+Sofia Siampani, Florian Schwarz
 }
