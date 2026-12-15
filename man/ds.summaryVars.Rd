@@ -13,16 +13,16 @@ ds.summaryVars(df = "D", datasources = NULL, save = FALSE)
 If the \code{datasources} argument is not specified the default set of connections will be
 used: see \code{\link[DSI]{datashield.connections_default}}.}
 
-\item{save}{Logical; if TRUE, the per-study summary table is additionally written to a CSV file named '<study>_summary.csv' in the current working directory via utils::write.csv. Default is FALSE.}
+\item{save}{Logical; if TRUE, the per-study summary table is additionally written to a CSV file named '<study>_summary.csv' in the current working directory via utils::write.csv, and a confirmation message naming the saved file and its location is printed for each study. Default is FALSE.}
 }
 \value{
-A named list with one element per connected study (named using the study's DSConnection name), each a data.frame with one row per qualifying numeric/integer variable and columns for the summary statistics returned by ds.summary plus a 'Standard deviation' column; if save is TRUE, each study's data.frame is also written as a CSV file in the current working directory as a side effect.
+a list with the summary of each variable
 }
 \description{
 Computes summary statistics (via ds.summary and ds.var) for all numeric or integer variables of a server-side data.frame, separately for each connected study, and optionally saves each study's table to a CSV file.
 }
 \details{
-ds.summaryVars loops over each connected study and, for each column returned by ds.colnames on the server-side data.frame df, checks its class with dsBaseClient::ds.class. For columns of class 'numeric' or 'integer' that have at least one non-missing value (checked via dsBaseClient::ds.numNA versus dsBaseClient::ds.length), it calls dsBaseClient::ds.summary and dsBaseClient::ds.var to build one row per variable, augmented with the standard deviation computed from the study-level variance. Server functions called: ds.colnames, ds.class, ds.numNA, ds.length, ds.summary, ds.var.
+ds.summaryVars inspects, for each connected study, the column names of the server-side data.frame named by df (via ds.colnames) and the class of each variable (via dsBaseClient::ds.class). For variables of class 'numeric' or 'integer' it further checks, via dsBaseClient::ds.numNA and dsBaseClient::ds.length, that at least one non-missing value exists, and if so calls dsBaseClient::ds.summary and dsBaseClient::ds.var to build a per-study summary table augmented with the standard deviation. Server functions called: `ds.colnames`, `ds.class`, `ds.numNA`, `ds.length`, `ds.summary`, `ds.var`.
 }
 \examples{
 \dontrun{
