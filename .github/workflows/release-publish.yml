@@ -12,7 +12,7 @@ jobs:
       pull-requests: write
     uses: nfdi4health/datashield-workflows/.github/workflows/package-release.yml@v1
     with:
-      dry-run: true   # TODO: remove before the first real release
+      dry-run: false   # real releases
       draft-release: false   # publish the GitHub release directly
     secrets:
       app-client-id: ${{ secrets.APP_CLIENT_ID }}
