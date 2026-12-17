@@ -61,3 +61,42 @@ test_that("ds.summaryVars with path but save = FALSE writes nothing", {
   ds.summaryVars(df = "D", datasources = conns[1], path = out)
   expect_length(list.files(out), 0L)
 })
+
+test_that("ds.summaryVars returns one named element per connection with the numeric columns of each study", {
+  res <- ds.summaryVars(df = "D", datasources = conns)
+  expect_length(res, 4L)
+  expect_named(res, c("Server1", "Server2", "Server3", "Server4"))
+  expect_equal(rownames(res[["Server1"]]), c("ID", "Age", "Weight"))
+  expect_equal(rownames(res[["Server2"]]), c("ID", "Age", "Weight"))
+  expect_equal(rownames(res[["Server3"]]), c("ID", "Age", "Weight"))
+  expect_equal(rownames(res[["Server4"]]), c("ID", "Age"))
+  expect_true("Standard deviation" %in% colnames(res[["Server1"]]))
+})
+
+test_that("ds.summaryVars printed save message contains the normalized path of the output folder", {
+  out <- withr::local_tempdir()
+  expect_output(ds.summaryVars(df = "D", datasources = conns[1], save = TRUE, path = out),
+                normalizePath(out), fixed = TRUE)
+  expect_true(file.exists(file.path(out, "Server1_summary.csv")))
+})
+
+test_that("ds.summaryVars errors when save = TRUE and path does not exist", {
+  out <- file.path(withr::local_tempdir(), "no_such_folder")
+  expect_false(dir.exists(out))
+  expect_error(ds.summaryVars(df = "D", datasources = conns[1], save = TRUE, path = out))
+})
+
+test_that("ds.summaryVars written csv keeps the same values as the returned summary for Study1", {
+  out <- withr::local_tempdir()
+  invisible(capture.output(
+    res <- ds.summaryVars(df = "D", datasources = conns[1], save = TRUE, path = out)))
+  written <- read.csv(file.path(out, "Server1_summary.csv"), row.names = 1, check.names = FALSE)
+  expect_equal(rownames(written), rownames(res[[1]]))
+  expect_equal(colnames(written), colnames(res[[1]]))
+  expect_equal(as.numeric(written["ID", "Standard deviation"]),
+               as.numeric(res[[1]]["ID", "Standard deviation"]))
+})
+
+test_that("ds.summaryVars errors when datasources is an empty list", {
+  expect_error(ds.summaryVars(df = "D", datasources = list()))
+})
