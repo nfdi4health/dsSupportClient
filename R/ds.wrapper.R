@@ -41,7 +41,7 @@
 #' @export
 
 
-ds.wrapper <- function(df = "D", ds_function = NULL, datasources = NULL, save = FALSE, path = "."){
+ds.wrapper <- function(df = "D", ds_function = NULL, datasources = NULL, save = FALSE, path = ".") {
 
 
   if(is.null(datasources)){

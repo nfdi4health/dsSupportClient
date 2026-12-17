@@ -50,7 +50,7 @@
 #' }
 #' @export
 
-ds.summaryVars<- function(df = "D", datasources = NULL, save = FALSE, path = "."){
+ds.summaryVars <- function(df = "D", datasources = NULL, save = FALSE, path = ".") {
 
 
   if(is.null(datasources)){
