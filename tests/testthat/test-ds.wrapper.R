@@ -159,3 +159,46 @@ test_that("ds.wrapper with path but save = FALSE writes nothing", {
   ds.wrapper(df = "D", ds_function = "ds.class", datasources = conns[1], path = out)
   expect_length(list.files(out), 0L)
 })
+
+test_that("ds.wrapper errors when save = TRUE and path names a folder that does not exist", {
+  missing_dir <- file.path(withr::local_tempdir(), "no_such_folder")
+  expect_false(dir.exists(missing_dir))
+  expect_error(ds.wrapper(df = "D", ds_function = "ds.class", datasources = conns[1], save = TRUE, path = missing_dir))
+})
+
+test_that("ds.wrapper writes the same table it returns when path is an absolute folder", {
+  out <- withr::local_tempdir()
+  invisible(capture.output(
+    res <- ds.wrapper(df = "D", ds_function = "ds.numNA", datasources = conns[1:3], save = TRUE, path = out)
+  ))
+  expect_equal(list.files(out), "ds.numNA_overview.csv")
+  written <- read.csv(file.path(out, "ds.numNA_overview.csv"), row.names = 1)
+  expect_equal(dim(written), c(4L, 3L))
+  expect_equal(rownames(written), c("ID", "Sex", "Age", "Weight"))
+  expect_equal(colnames(written), c("Server1.numNA", "Server2.numNA", "Server3.numNA"))
+  expect_equal(written$Server1.numNA, c(0, 2, 1, 2))
+  expect_equal(written$Server2.numNA, c(0, 3, 0, 3))
+  expect_equal(written$Server3.numNA, c(0, 0, 0, 3))
+  expect_equal(dim(res), c(4L, 3L))
+})
+
+test_that("ds.wrapper save = TRUE with a relative path writes into that subfolder of the working directory", {
+  wd <- withr::local_tempdir()
+  withr::local_dir(wd)
+  dir.create("sub")
+  invisible(capture.output(ds.wrapper(df = "D", ds_function = "ds.class", datasources = conns[1], save = TRUE, path = "sub")))
+  expect_true(file.exists(file.path(wd, "sub", "ds.class_overview.csv")))
+  expect_equal(list.files(wd), "sub")
+  written <- read.csv(file.path(wd, "sub", "ds.class_overview.csv"), row.names = 1)
+  expect_equal(written$Server1.class, c("integer", "factor", "integer", "numeric"))
+})
+
+test_that("ds.wrapper overwrites an existing overview file in the given folder", {
+  out <- withr::local_tempdir()
+  writeLines("stale content", file.path(out, "ds.class_overview.csv"))
+  invisible(capture.output(ds.wrapper(df = "D", ds_function = "ds.class", datasources = conns[1:2], save = TRUE, path = out)))
+  written <- read.csv(file.path(out, "ds.class_overview.csv"), row.names = 1)
+  expect_equal(dim(written), c(4L, 2L))
+  expect_equal(colnames(written), c("Server1.class", "Server2.class"))
+  expect_equal(written$Server2.class, c("integer", "factor", "integer", "numeric"))
+})
