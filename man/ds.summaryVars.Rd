@@ -18,7 +18,7 @@ used: see \code{\link[DSI]{datashield.connections_default}}.}
 \item{path}{A string giving the existing folder in which the CSV files are saved when save = TRUE; a relative path is taken relative to the current working directory (not the project root). Defaults to ".", the current working directory. The working directory itself is not changed.}
 }
 \value{
-a list with the summary of each variable
+A named list with one element per study (named after each DSConnection's name), each element a data.frame whose rows are the numeric/integer variables of df and whose columns are the summary statistics returned by ds.summary plus a computed Standard deviation column; nothing is aggregated or disclosed beyond these per-study, already disclosure-controlled server-side summaries.
 }
 \description{
 Computes summary statistics (via ds.summary and ds.var) for all numeric or integer variables of a server-side data.frame, separately for each connected study, and optionally saves each study's table to a CSV file.
