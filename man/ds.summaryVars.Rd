@@ -4,7 +4,7 @@
 \alias{ds.summaryVars}
 \title{Builds a per-study summary table for numeric variables}
 \usage{
-ds.summaryVars(df = "D", datasources = NULL, save = FALSE)
+ds.summaryVars(df = "D", datasources = NULL, save = FALSE, path = ".")
 }
 \arguments{
 \item{df}{A character string giving the name of a data.frame object on the server-side (as assigned via datashield.assign); defaults to "D".}
@@ -13,7 +13,9 @@ ds.summaryVars(df = "D", datasources = NULL, save = FALSE)
 If the \code{datasources} argument is not specified the default set of connections will be
 used: see \code{\link[DSI]{datashield.connections_default}}.}
 
-\item{save}{Logical; if TRUE, the per-study summary table is additionally written to a CSV file named '<study>_summary.csv' in the current working directory via utils::write.csv. Default is FALSE.}
+\item{save}{Logical; if TRUE, the per-study summary table is additionally written to a CSV file named '<study>_summary.csv' in the folder given by path via utils::write.csv. Default is FALSE.}
+
+\item{path}{A string giving the existing folder in which the CSV files are saved when save = TRUE; a relative path is taken relative to the current working directory (not the project root). Defaults to ".", the current working directory. The working directory itself is not changed.}
 }
 \value{
 a list with the summary of each variable

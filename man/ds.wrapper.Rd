@@ -4,7 +4,13 @@
 \alias{ds.wrapper}
 \title{Summarise a variable-level DataSHIELD function across variables}
 \usage{
-ds.wrapper(df = "D", ds_function = NULL, datasources = NULL, save = FALSE)
+ds.wrapper(
+  df = "D",
+  ds_function = NULL,
+  datasources = NULL,
+  save = FALSE,
+  path = "."
+)
 }
 \arguments{
 \item{df}{String naming the server-side data.frame to summarise (must exist on each connected server); defaults to "D".}
@@ -13,10 +19,12 @@ ds.wrapper(df = "D", ds_function = NULL, datasources = NULL, save = FALSE)
 
 \item{datasources}{A list of DSConnection-class objects obtained after login. If not specified, the default set of connections is used, as returned by datashield.connections_find.}
 
-\item{save}{Logical; if TRUE the resulting summary table is written to a CSV file in the current working directory. Defaults to FALSE.}
+\item{save}{Logical; if TRUE the resulting summary table is written to a CSV file in the folder given by path. Defaults to FALSE.}
+
+\item{path}{A string giving the existing folder in which the CSV file is saved when save = TRUE; a relative path is taken relative to the current working directory (not the project root). Defaults to ".", the current working directory. The working directory itself is not changed.}
 }
 \value{
-Returns a data.frame to the caller, with one row per variable in df (row names set to variable names) and one column per connected study (named "<study name>.<function suffix>"), holding the per-variable, per-study output of ds_function; if save = TRUE this same table is also written as a CSV file named "<ds_function>_overview.csv" in the current working directory as a side effect. Because the table only assembles values already returned by the (disclosure-controlled) ds_function calls, ds.wrapper itself performs no additional disclosure filtering.
+Returns a data.frame to the caller, with one row per variable in df (row names set to variable names) and one column per connected study (named "<study name>.<function suffix>"), holding the per-variable, per-study output of ds_function; if save = TRUE this same table is also written as a CSV file named "<ds_function>_overview.csv" in the folder given by path as a side effect. Because the table only assembles values already returned by the (disclosure-controlled) ds_function calls, ds.wrapper itself performs no additional disclosure filtering.
 }
 \description{
 Runs a variable-level DataSHIELD aggregate function (e.g. ds.class, ds.numNA) over every column of a server-side data.frame and collates the results into one table.

@@ -5,7 +5,8 @@
 #' @param datasources A list of \code{\link[DSI:DSConnection-class]{DSConnection-class}} objects obtained after login.
 #' If the \code{datasources} argument is not specified the default set of connections will be
 #' used: see \code{\link[DSI]{datashield.connections_default}}.
-#' @param save Logical; if TRUE, the per-study summary table is additionally written to a CSV file named '<study>_summary.csv' in the current working directory via utils::write.csv. Default is FALSE.
+#' @param save Logical; if TRUE, the per-study summary table is additionally written to a CSV file named '<study>_summary.csv' in the folder given by path via utils::write.csv. Default is FALSE.
+#' @param path A string giving the existing folder in which the CSV files are saved when save = TRUE; a relative path is taken relative to the current working directory (not the project root). Defaults to ".", the current working directory. The working directory itself is not changed.
 #' @return a list with the summary of each variable
 #' @import methods
 #' @importFrom utils write.csv
@@ -49,7 +50,7 @@
 #' }
 #' @export
 
-ds.summaryVars<- function(df = "D", datasources = NULL, save = FALSE){
+ds.summaryVars<- function(df = "D", datasources = NULL, save = FALSE, path = "."){
 
 
   if(is.null(datasources)){
@@ -89,8 +90,9 @@ ds.summaryVars<- function(df = "D", datasources = NULL, save = FALSE){
 
     summary[[as.name(paste0(datasources[[p]]@name))]] <- y
     if (save == TRUE){
-      utils::write.csv(as.matrix(y), paste0(datasources[[p]]@name,"_summary.csv"), row.names = TRUE)
-      print(paste0("The summary file ", paste0("'",datasources[[p]]@name,"_summary.csv'")," has been saved at ",getwd(), "."))
+      fileName <- paste0(datasources[[p]]@name, "_summary.csv")
+      utils::write.csv(as.matrix(y), file.path(path, fileName), row.names = TRUE)
+      print(paste0("The summary file '", fileName, "' has been saved at ", normalizePath(path), "."))
     }
   }
 
