@@ -7,7 +7,7 @@
 #' used: see \code{\link[DSI]{datashield.connections_default}}.
 #' @param save Logical; if TRUE, the per-study summary table is additionally written to a CSV file named '<study>_summary.csv' in the folder given by path via utils::write.csv. Default is FALSE.
 #' @param path A string giving the existing folder in which the CSV files are saved when save = TRUE; a relative path is taken relative to the current working directory (not the project root). Defaults to ".", the current working directory. The working directory itself is not changed.
-#' @return a list with the summary of each variable
+#' @return A named list with one element per study (named after each DSConnection's name), each element a data.frame whose rows are the numeric/integer variables of df and whose columns are the summary statistics returned by ds.summary plus a computed Standard deviation column; nothing is aggregated or disclosed beyond these per-study, already disclosure-controlled server-side summaries.
 #' @import methods
 #' @importFrom utils write.csv
 #' @examples
