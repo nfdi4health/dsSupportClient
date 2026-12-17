@@ -34,3 +34,30 @@ test_that("ds.summaryVars with save=TRUE writes one csv file per server and prin
 test_that("ds.summaryVars errors when the data.frame name does not exist on the server", {
   expect_error(ds.summaryVars(df = "NotThere", datasources = conns[1]))
 })
+
+test_that("ds.summaryVars with save = TRUE and path writes the csv into that folder, not the working directory", {
+  out <- withr::local_tempdir()
+  wd  <- withr::local_tempdir()
+  withr::local_dir(wd)
+  invisible(capture.output(
+    res <- ds.summaryVars(df = "D", datasources = conns[1:2], save = TRUE, path = out)))
+  expect_true(file.exists(file.path(out, "Server1_summary.csv")))
+  expect_true(file.exists(file.path(out, "Server2_summary.csv")))
+  expect_length(list.files(wd), 0L)
+  written <- read.csv(file.path(out, "Server1_summary.csv"), row.names = 1, check.names = FALSE)
+  expect_equal(rownames(written), c("ID", "Age", "Weight"))
+  expect_equal(normalizePath(getwd()), normalizePath(wd))
+})
+
+test_that("ds.summaryVars without path still writes to the working directory", {
+  wd <- withr::local_tempdir()
+  withr::local_dir(wd)
+  invisible(capture.output(ds.summaryVars(df = "D", datasources = conns[1], save = TRUE)))
+  expect_true(file.exists(file.path(wd, "Server1_summary.csv")))
+})
+
+test_that("ds.summaryVars with path but save = FALSE writes nothing", {
+  out <- withr::local_tempdir()
+  ds.summaryVars(df = "D", datasources = conns[1], path = out)
+  expect_length(list.files(out), 0L)
+})

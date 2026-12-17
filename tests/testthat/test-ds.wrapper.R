@@ -131,3 +131,31 @@ test_that("ds.wrapper errors when ds_function is not a character vector", {
   expect_error(ds.wrapper(df = "D", ds_function = 42, datasources = conns[1]),
                "ds_function must be a single string, e.g. 'ds.class'", fixed = TRUE)
 })
+
+test_that("ds.wrapper with save = TRUE and path writes the csv into that folder, not the working directory", {
+  out <- withr::local_tempdir()
+  wd  <- withr::local_tempdir()
+  withr::local_dir(wd)
+  invisible(capture.output(
+    res <- ds.wrapper(df = "D", ds_function = "ds.class", datasources = conns[1:2],
+                      save = TRUE, path = out)))
+  expect_true(file.exists(file.path(out, "ds.class_overview.csv")))
+  expect_length(list.files(wd), 0L)
+  written <- read.csv(file.path(out, "ds.class_overview.csv"), row.names = 1)
+  expect_equal(rownames(written), c("ID", "Sex", "Age", "Weight"))
+  expect_equal(written$Server1.class, c("integer", "factor", "integer", "numeric"))
+  expect_equal(normalizePath(getwd()), normalizePath(wd))
+})
+
+test_that("ds.wrapper without path still writes to the working directory", {
+  wd <- withr::local_tempdir()
+  withr::local_dir(wd)
+  invisible(capture.output(ds.wrapper(df = "D", ds_function = "ds.class", datasources = conns[1], save = TRUE)))
+  expect_true(file.exists(file.path(wd, "ds.class_overview.csv")))
+})
+
+test_that("ds.wrapper with path but save = FALSE writes nothing", {
+  out <- withr::local_tempdir()
+  ds.wrapper(df = "D", ds_function = "ds.class", datasources = conns[1], path = out)
+  expect_length(list.files(out), 0L)
+})
