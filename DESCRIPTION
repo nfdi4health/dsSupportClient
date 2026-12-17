@@ -30,7 +30,8 @@ Suggests:
     testthat (>= 3.0.0),
     dsBase,
     DSLite,
-    DSOpal
+    DSOpal,
+    withr
 URL: https://github.com/nfdi4health/dsSupportClient
 BugReports: https://github.com/nfdi4health/dsSupportClient/issues
 Config/testthat/edition: 3
